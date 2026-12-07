@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact GlowMedBeauty and Bakanya Diana via WhatsApp, Instagram, TikTok, or our interactive inquiry form.">
+<title>Contact Us | GlowMedBeauty</title>
+
+<style>
+:root {
+  --green: #087f68;
+  --green-hover: #066351;
+  --dark: #123b35;
+  --light: #eaf7f3;
+  --soft-bg: #f7fbf9;
+  --white: #ffffff;
+  --text: #263b38;
+  --muted: #5c706b;
+  --border: #d3e2dc;
+  --shadow: 0 4px 18px rgba(18, 59, 53, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: var(--soft-bg);
+  line-height: 1.7;
+}
+
+/* HEADER */
+header {
+  background: var(--white);
+  padding: 14px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -0.4px;
+}
+
+.logo-title span {
+  color: var(--dark);
+}
+
+.logo-tagline {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--green);
+}
+
+.menu {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+/* HERO */
+.contact-hero {
+  background: linear-gradient(125deg, #e4f6ef 0%, #f8fbfa 100%);
+  padding: 72px 8% 58px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.contact-hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--white);
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.contact-hero h1 {
+  font-size: clamp(32px, 4.6vw, 50px);
+  color: var(--dark);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.contact-hero h1 span {
+  color: var(--green);
+}
+
+.contact-hero p {
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.quick-action-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--dark);
+}
+
+.btn-outline {
+  display: inline-block;
+  background: var(--white);
+  color: var(--dark);
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* CHANNELS SECTION */
+.section-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 60px 5%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.channel-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.channel-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+}
+
+.channel-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.channel-card h3 {
+  font-size: 19px;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.channel-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.channel-link {
+  display: inline-block;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.channel-link:hover {
+  text-decoration: underline;
+}
+
+/* MAIN CONTACT FORM & SIDEBAR */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+}
+
+.form-card h2 {
+  font-size: 25px;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.form-card > p {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: var(--text);
+  background: #fbfdfc;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  background: var(--white);
+}
+
+.form-group textarea {
+  min-height: 135px;
+  resize: vertical;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.checkbox-row input {
+  margin-top: 4px;
+  accent-color: var(--green);
+}
+
+.checkbox-row a {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.submit-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-status {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background: var(--light);
+  color: var(--dark);
+  border: 1px solid var(--green);
+}
+
+.form-status.error {
+  display: block;
+  background: #fdecec;
+  color: #7c1d1d;
+  border: 1px solid #e7b5b5;
+}
+
+/* SIDEBAR INFO */
+.info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+
+.info-box h3 {
+  font-size: 18px;
+  color: var(--dark);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf4f1;
+}
+
+.info-list {
+  list-style: none;
+}
+
+.info-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+  border-bottom: 1px dashed #e6efeb;
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+}
+
+.info-list strong {
+  color: var(--dark);
+}
+
+.emergency-box {
+  background: var(--light);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 20px;
+  font-size: 14px;
+}
+
+.emergency-box h4 {
+  color: var(--dark);
+  margin-bottom: 6px;
+  font-size: 15.5px;
+}
+
+/* FAQ ACCORDION */
+.faq-section {
+  background: var(--light);
+  padding: 64px 5%;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 22px;
+  text-align: left;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  color: var(--green);
+}
+
+.faq-icon {
+  font-size: 20px;
+  color: var(--green);
+  font-weight: bold;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 22px 18px;
+  font-size: 14.5px;
+  color: var(--text);
+  border-top: 1px solid #f0f6f3;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+  padding-top: 14px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: var(--white);
+  padding: 54px 8% 26px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 32px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: #cfe3dd;
+  margin-top: 12px;
+  max-width: 310px;
+}
+
+.footer-col h4 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #8ce3ce;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.footer-col ul li a {
+  color: #e6f3ef;
+  text-decoration: none;
+}
+
+.footer-col ul li a:hover {
+  color: #8ce3ce;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #b7d2ca;
+}
+
+@media (max-width: 980px) {
+  .channels-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    padding: 20px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .channels-grid,
+  .form-row,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card {
+    padding: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo-link" aria-label="GlowMedBeauty Home">
+    <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlowMedBeauty Logo">
+      <rect width="64" height="64" rx="16" fill="#087F68"/>
+      <circle cx="32" cy="32" r="22" stroke="#8CE3CE" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M27 17H37V27H47V37H37V47H27V37H17V27H27V17Z" fill="#FFFFFF"/>
+      <path d="M32 22C34.5 26.5 37.5 29.5 42 32C37.5 34.5 34.5 37.5 32 42C29.5 37.5 26.5 34.5 22 32C26.5 29.5 29.5 26.5 32 22Z" fill="#087F68"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-title">Glow<span>MedBeauty</span></span>
+      <span class="logo-tagline">Pharma &amp; Cosmeceutical Index</span>
+    </div>
+  </a>
+
+  <button class="menu" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+
+  <nav id="navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div class="contact-hero-inner">
+    <span class="hero-badge">Direct Support &amp; Inquiries — BAKANYA DIANA</span>
+    <h1>Connect With <span>GlowMedBeauty</span></h1>
+    <p>
+      Have a question about our pharmaceutical monographs, cosmeceutical ingredients, collaborations,
+      or website policies? Reach out directly to <strong>BAKANYA DIANA</strong> via WhatsApp, Instagram,
+      TikTok, or our message desk below.
+    </p>
+    <div class="quick-action-row">
+      <a href="https://wa.me/256795649134" target="_blank" rel="noopener noreferrer" class="btn-primary">Chat on WhatsApp (0795649134)</a>
+      <a href="#contactFormSection" class="btn-outline">Send a Detailed Inquiry ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECT CHANNELS -->
+<section class="section-wrap">
+  <div class="section-heading">
+    <h2>Official Communication Channels</h2>
+    <p>Choose your preferred platform to reach GlowMedBeauty directly.</p>
+  </div>
+
+  <div class="channels-grid">
+    <div class="channel-card">
+      <div>
+        <div class="channel-icon">💬</div>
+        <h3>WhatsApp Direct</h3>
+        <p>Fastest way to reach BAKANYA DIANA for database questions, feedback, or business inquiries.</p>
+      </div>
+      <a class="channel-link" href="https://wa.me/256795649134" target="_blank" rel="noopener noreferrer">
+        0795649134 (+256 795 649 134) →
+      </a>
+    </div>
+
+    <div class="channel-card">
+      <div>
+        <div class="channel-icon">📸</div>
+        <h3>Instagram</h3>
+        <p>Follow daily skincare science highlights, cosmeceutical tips, and platform updates.</p>
+      </div>
+      <a class="channel-link" href="https://www.instagram.com/kyayera2026" target="_blank" rel="noopener noreferrer">
+        @kyayera2026 →
+      </a>
+    </div>
+
+    <div class="channel-card">
+      <div>
+        <div class="channel-icon">🎵</div>
+        <h3>TikTok</h3>
+        <p>Watch short educational clips on drug knowledge, active ingredients, and beauty care.</p>
+      </div>
+      <a class="channel-link" href="https://www.tiktok.com/@kyayera10" target="_blank" rel="noopener noreferrer">
+        @kyayera10 →
+      </a>
+    </div>
+
+    <div class="channel-card">
+      <div>
+        <div class="channel-icon">✉️</div>
+        <h3>Email Desk</h3>
+        <p>Send formal correspondence, monograph corrections, or partnership proposals.</p>
+      </div>
+      <a class="channel-link" href="mailto:rurangiradiana@gmail.com">
+        rurangiradiana@gmail.com →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FORM & DETAILS -->
+<section class="section-wrap" id="contactFormSection" style="padding-top: 10px;">
+  <div class="contact-layout">
+    <div class="form-card">
+      <h2>Send Us a Message</h2>
+      <p>Fill out the form below to compose your inquiry and send it straight to WhatsApp or your email app.</p>
+
+      <form id="contactForm" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="userEmail">Email Address *</label>
+            <input type="email" id="userEmail" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="userPhone">Phone / WhatsApp Number</label>
+            <input type="tel" id="userPhone" placeholder="e.g. 0795649134">
+          </div>
+
+          <div class="form-group">
+            <label for="inquiryTopic">Inquiry Category *</label>
+            <select id="inquiryTopic" required>
+              <option value="">-- Select a Topic --</option>
+              <option value="Drug Database Feedback">Drug Database / Monograph Feedback</option>
+              <option value="Cosmeceutical Question">Cosmeceutical &amp; Skincare Question</option>
+              <option value="Partnership & Advertising">Partnership &amp; Advertising (ads.txt)</option>
+              <option value="Privacy & Data Request">Privacy &amp; Data Request</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject *</label>
+          <input type="text" id="subject" placeholder="Brief summary of your message" required>
+        </div>
+
+        <div class="form-group">
+          <label for="messageBody">Your Message *</label>
+          <textarea id="messageBody" placeholder="Write your question, suggestion, or feedback here..." required></textarea>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="privacyConsent" required>
+          <label for="privacyConsent">
+            I agree that GlowMedBeauty may use these details to respond to my inquiry in accordance with the
+            <a href="privacy.html">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <div class="submit-buttons">
+          <button type="button" class="btn-primary" onclick="sendViaWhatsApp()">Send via WhatsApp (0795649134)</button>
+          <button type="button" class="btn-outline" onclick="sendViaEmail()">Send via Email</button>
+        </div>
+
+        <div id="formStatus" class="form-status"></div>
+      </form>
+    </div>
+
+    <aside class="info-stack">
+      <div class="info-box">
+        <h3>Platform Desk Details</h3>
+        <ul class="info-list">
+          <li><strong>Website:</strong> <span>GlowMedBeauty</span></li>
+          <li><strong>Founder / Admin:</strong> <span>BAKANYA DIANA</span></li>
+          <li><strong>WhatsApp:</strong> <span>0795649134</span></li>
+          <li><strong>Instagram:</strong> <span>@kyayera2026</span></li>
+          <li><strong>TikTok:</strong> <span>@kyayera10</span></li>
+          <li><strong>Location:</strong> <span>Kampala, Uganda (EAT)</span></li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h3>Support &amp; Response Hours</h3>
+        <ul class="info-list">
+          <li><strong>Monday – Friday:</strong> <span>8:00 AM – 6:00 PM</span></li>
+          <li><strong>Saturday:</strong> <span>9:00 AM – 3:00 PM</span></li>
+          <li><strong>Sunday:</strong> <span>Closed (Messages Queued)</span></li>
+          <li><strong>Typical Reply:</strong> <span>Within 24 Hours</span></li>
+        </ul>
+      </div>
+
+      <div class="emergency-box">
+        <h4>Medical &amp; Clinical Safety Notice</h4>
+        <p>
+          GlowMedBeauty provides educational pharmaceutical and cosmeceutical information only. Do <strong>not</strong>
+          use this contact form for medical emergencies, overdose situations, or urgent clinical advice—contact your
+          nearest hospital, doctor, or licensed pharmacist immediately.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="section-heading">
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers before you message us.</p>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How can I suggest a new drug or skincare ingredient for the GlowMedBeauty database?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Select "Drug Database / Monograph Feedback" in the contact form above or message BAKANYA DIANA on
+        WhatsApp at 0795649134 with the generic name, brand name, and category you would like added.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can GlowMedBeauty prescribe medication or diagnose skin conditions?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        No. GlowMedBeauty is strictly an educational reference platform for pharmacy students, healthcare
+        learners, and skincare enthusiasts. Always consult a licensed physician, dermatologist, or pharmacist
+        for personal medical advice.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I inquire about collaborations, brand features, or ads.txt partnerships?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        Use the "Partnership &amp; Advertising" option in the form above, email rurangiradiana@gmail.com,
+        or reach out via Instagram (@kyayera2026) or TikTok (@kyayera10).
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Where can I review how my contact details are handled?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        You can read our complete data protection and privacy practices anytime on our
+        <a href="privacy.html" style="color:#087f68; font-weight:600;">Privacy Policy</a> page.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANISED FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-link">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlowMedBeauty Footer Logo">
+          <rect width="64" height="64" rx="16" fill="#087F68"/>
+          <circle cx="32" cy="32" r="22" stroke="#8CE3CE" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M27 17H37V27H47V37H37V47H27V37H17V27H27V17Z" fill="#FFFFFF"/>
+          <path d="M32 22C34.5 26.5 37.5 29.5 42 32C37.5 34.5 34.5 37.5 32 42C29.5 37.5 26.5 34.5 22 32C26.5 29.5 29.5 26.5 32 22Z" fill="#087F68"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title" style="color:#8ce3ce;">Glow<span style="color:#ffffff;">MedBeauty</span></span>
+          <span class="logo-tagline" style="color:#b7d2ca;">Operated by BAKANYA DIANA</span>
+        </div>
+      </div>
+      <p>
+        Educational pharmaceutical and cosmeceutical reference platform. Information provided is for
+        learning purposes only and does not replace professional medical advice.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us (about.html)</a></li>
+        <li><a href="contact.html">Contact Us (contact.html)</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal &amp; Compliance</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy (privacy.html)</a></li>
+        <li><a href="ads.txt">Ads Transparency (ads.txt)</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect With Us</h4>
+      <ul>
+        <li><a href="https://wa.me/256795649134" target="_blank" rel="noopener noreferrer">WhatsApp: 0795649134</a></li>
+        <li><a href="https://www.instagram.com/kyayera2026" target="_blank" rel="noopener noreferrer">Instagram: @kyayera2026</a></li>
+        <li><a href="https://www.tiktok.com/@kyayera10" target="_blank" rel="noopener noreferrer">TikTok: @kyayera10</a></li>
+        <li><a href="mailto:rurangiradiana@gmail.com">Email: rurangiradiana@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 GlowMedBeauty — BAKANYA DIANA. All rights reserved.</span>
+    <span>Educational information only. Consult a licensed pharmacist or physician before use.</span>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("active");
+}
+
+function toggleFaq(button) {
+  const item = button.parentElement;
+  const isOpen = item.classList.contains("open");
+  item.classList.toggle("open");
+  button.querySelector(".faq-icon").textContent = isOpen ? "+" : "−";
+}
+
+function validateContactForm() {
+  const name = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("userEmail").value.trim();
+  const phone = document.getElementById("userPhone").value.trim();
+  const topic = document.getElementById("inquiryTopic").value;
+  const subject = document.getElementById("subject").value.trim();
+  const message = document.getElementById("messageBody").value.trim();
+  const consent = document.getElementById("privacyConsent").checked;
+  const statusEl = document.getElementById("formStatus");
+
+  if (!name || !email || !topic || !subject || !message) {
+    statusEl.className = "form-status error";
+    statusEl.textContent = "Please fill in all required fields marked with *.";
+    return null;
+  }
+
+  if (!consent) {
+    statusEl.className = "form-status error";
+    statusEl.textContent = "Please accept the Privacy Policy checkbox before sending.";
+    return null;
+  }
+
+  return { name, email, phone, topic, subject, message };
+}
+
+function sendViaWhatsApp() {
+  const data = validateContactForm();
+  if (!data) return;
+
+  const text =
+    "Hello BAKANYA DIANA (GlowMedBeauty),\n\n" +
+    "*Name:* " + data.name + "\n" +
+    "*Email:* " + data.email + "\n" +
+    (data.phone ? "*Phone:* " + data.phone + "\n" : "") +
+    "*Category:* " + data.topic + "\n" +
+    "*Subject:* " + data.subject + "\n\n" +
+    "*Message:*\n" + data.message;
+
+  const url = "https://wa.me/256795649134?text=" + encodeURIComponent(text);
+  const statusEl = document.getElementById("formStatus");
+  statusEl.className = "form-status success";
+  statusEl.textContent = "Opening WhatsApp chat with BAKANYA DIANA (0795649134)...";
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function sendViaEmail() {
+  const data = validateContactForm();
+  if (!data) return;
+
+  const mailSubject = "[GlowMedBeauty - " + data.topic + "] " + data.subject;
+  const mailBody =
+    "Hello BAKANYA DIANA (GlowMedBeauty),\n\n" +
+    "Name: " + data.name + "\n" +
+    "Email: " + data.email + "\n" +
+    (data.phone ? "Phone: " + data.phone + "\n" : "") +
+    "Category: " + data.topic + "\n\n" +
+    "Message:\n" + data.message;
+
+  const mailtoUrl =
+    "mailto:rurangiradiana@gmail.com?subject=" +
+    encodeURIComponent(mailSubject) +
+    "&body=" +
+    encodeURIComponent(mailBody);
+
+  const statusEl = document.getElementById("formStatus");
+  statusEl.className = "form-status success";
+  statusEl.textContent = "Opening your email client to send the message...";
+  window.location.href = mailtoUrl;
+}
+</script>
+
+</body>
+</html>
