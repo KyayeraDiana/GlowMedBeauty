@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | GlowMedBeauty</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8fb;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #e75480, #9b4d96);
+            color: white;
+            padding: 25px 8%;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 38px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 15px;
+        }
+
+        nav {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #a83270;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #e75480;
+        }
+
+        .hero {
+            background: linear-gradient(
+                rgba(70, 20, 60, 0.65),
+                rgba(70, 20, 60, 0.65)
+            ),
+            url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b')
+            center/cover;
+
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 18px;
+        }
+
+        section {
+            padding: 65px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #b83280;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .about-content {
+            max-width: 950px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card h3 {
+            color: #b83280;
+            margin-bottom: 12px;
+        }
+
+        .founder {
+            background: #fce4ef;
+            text-align: center;
+        }
+
+        .founder img {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid white;
+            margin-bottom: 20px;
+        }
+
+        .founder h3 {
+            color: #a83270;
+            font-size: 25px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            color: white;
+            background: #c04486;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #8e2865;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #542342;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer a {
+            color: #ffc1df;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 28px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>GlowMedBeauty</h1>
+        <p>Where Science Meets Beauty</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="hero">
+        <h2>About GlowMedBeauty</h2>
+        <p>
+            Discover the connection between beauty, science,
+            skincare and pharmaceutical knowledge.
+            Your journey to informed beauty choices starts here.
+        </p>
+    </div>
+
+    <section>
+        <h2 class="section-title">Who We Are</h2>
+
+        <div class="about-content">
+            <p>
+                GlowMedBeauty is a beauty and cosmeceutical information
+                platform created to connect beauty with scientific knowledge.
+                We aim to provide accessible information about skincare,
+                beauty products, cosmetic ingredients and their uses.
+            </p>
+
+            <p>
+                Our platform helps users understand what goes into the
+                products they use, how different ingredients work and
+                how to make more informed beauty and skincare choices.
+                We believe that beauty should be supported by knowledge,
+                safety and science.
+            </p>
+        </div>
+    </section>
+
+    <section style="background:#fff0f6;">
+        <h2 class="section-title">Our Mission & Vision</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>
+                    To provide reliable, understandable and accessible
+                    beauty and cosmeceutical information that empowers
+                    people to make informed skincare decisions.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Our Vision</h3>
+                <p>
+                    To become a trusted platform that brings together
+                    beauty, pharmaceutical science and skincare education
+                    for a more knowledgeable and confident community.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Our Values</h3>
+                <p>
+                    We believe in knowledge, innovation, transparency,
+                    safety, quality and helping people appreciate
+                    healthy and informed beauty choices.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">What We Offer</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Skincare Education</h3>
+                <p>
+                    Information about skincare routines, skin types
+                    and common skincare concerns.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Product Information</h3>
+                <p>
+                    Explore beauty and cosmetic products,
+                    their ingredients and their purposes.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Ingredient Knowledge</h3>
+                <p>
+                    Learn about cosmetic ingredients,
+                    their functions and their importance in skincare.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Pharmaceutical Knowledge</h3>
+                <p>
+                    Discover the science behind cosmeceuticals
+                    and the relationship between pharmacy and beauty.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="founder">
+        <h2 class="section-title">Meet the Founder</h2>
+
+        <!-- Replace the image URL with your own photograph -->
+        <img
+            src="images/founder.jpg"
+            alt="Founder of GlowMedBeauty"
+        >
+
+        <h3>BAKANYA DIANA</h3>
+
+        <p><strong>Founder of GlowMedBeauty</strong></p>
+
+        <p style="max-width:700px; margin:15px auto;">
+            GlowMedBeauty was founded by Bakanya Diana with a passion
+            for connecting beauty, skincare and pharmaceutical science.
+            The goal is to create a platform where people can access
+            useful information, understand beauty products and
+            appreciate the science behind healthy skincare.
+        </p>
+    </section>
+
+    <section class="contact">
+        <h2 class="section-title">Connect With Us</h2>
+
+        <p>
+            We would love to hear from you!
+            Follow GlowMedBeauty on social media and stay connected.
+        </p>
+
+        <div class="social-links">
+
+            <a href="https://wa.me/256795649134"
+               target="_blank">
+                WhatsApp
+            </a>
+
+            <a href="https://www.instagram.com/kyayera2026/"
+               target="_blank">
+                Instagram
+            </a>
+
+            <a href="https://www.tiktok.com/@kyayera10"
+               target="_blank">
+                TikTok
+            </a>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GlowMedBeauty. All Rights Reserved.</p>
+        <p>Created by BAKANYA DIANA</p>
+        <p>Where Science Meets Beauty.</p>
+    </footer>
+
+</body>
+</html>
