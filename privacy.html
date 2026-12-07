@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Comprehensive Privacy Policy for GlowMedBeauty, operated by Bakanya Diana. Learn how we collect, use, protect, and manage your data.">
+<title>Privacy Policy | GlowMedBeauty</title>
+
+<style>
+:root {
+  --green: #087f68;
+  --green-hover: #066351;
+  --dark: #123b35;
+  --light: #eaf7f3;
+  --soft-bg: #f7fbf9;
+  --white: #ffffff;
+  --text: #263b38;
+  --muted: #5c706b;
+  --border: #d3e2dc;
+  --shadow: 0 4px 18px rgba(18, 59, 53, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: var(--soft-bg);
+  line-height: 1.75;
+}
+
+/* HEADER */
+header {
+  background: var(--white);
+  padding: 14px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -0.4px;
+}
+
+.logo-title span {
+  color: var(--dark);
+}
+
+.logo-tagline {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--green);
+}
+
+.menu {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+/* HERO BANNER */
+.policy-hero {
+  background: linear-gradient(125deg, #e4f6ef 0%, #f8fbfa 100%);
+  padding: 64px 8% 52px;
+  border-bottom: 1px solid var(--border);
+}
+
+.policy-hero-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--white);
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.policy-hero h1 {
+  font-size: clamp(32px, 4.5vw, 48px);
+  color: var(--dark);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.policy-hero h1 span {
+  color: var(--green);
+}
+
+.policy-hero p {
+  max-width: 780px;
+  font-size: 16.5px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.meta-pill {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--dark);
+}
+
+.meta-pill strong {
+  color: var(--green);
+}
+
+.hero-actions {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--dark);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--dark);
+  border: 1px solid var(--border);
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* MAIN LAYOUT */
+.policy-container {
+  max-width: 1180px;
+  margin: 44px auto 70px;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 34px;
+  align-items: start;
+}
+
+/* STICKY TABLE OF CONTENTS */
+.toc-sidebar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 90px;
+}
+
+.toc-sidebar h3 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--dark);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.toc-list {
+  list-style: none;
+}
+
+.toc-list li {
+  margin-bottom: 8px;
+}
+
+.toc-list a {
+  display: block;
+  text-decoration: none;
+  font-size: 13.5px;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.toc-list a:hover,
+.toc-list a.active {
+  background: var(--light);
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* POLICY CONTENT */
+.policy-content {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 42px;
+  box-shadow: var(--shadow);
+}
+
+.policy-section {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #ebf2ef;
+  scroll-margin-top: 92px;
+}
+
+.policy-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.policy-section h2 {
+  font-size: 23px;
+  color: var(--dark);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--light);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.policy-section h3 {
+  font-size: 17px;
+  color: var(--green);
+  margin: 18px 0 8px;
+}
+
+.policy-section p {
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.policy-section ul,
+.policy-section ol {
+  margin: 10px 0 16px 22px;
+}
+
+.policy-section li {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.callout-box {
+  background: var(--light);
+  border-left: 4px solid var(--green);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin: 16px 0;
+  font-size: 14.5px;
+}
+
+.callout-box strong {
+  color: var(--dark);
+}
+
+/* DATA TABLES */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+
+th {
+  background: var(--light);
+  color: var(--dark);
+  font-weight: 700;
+}
+
+tr:nth-child(even) td {
+  background: #fafdfb;
+}
+
+/* CONTACT GRID INSIDE POLICY */
+.controller-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.controller-card {
+  background: var(--soft-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.controller-card h4 {
+  color: var(--dark);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.controller-card p,
+.controller-card a {
+  font-size: 14.5px;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.controller-card p {
+  color: var(--text);
+  font-weight: 500;
+  margin-bottom: 0;
+}
+
+.controller-card a:hover {
+  text-decoration: underline;
+}
+
+/* COOKIE PREFERENCE MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 28, 25, 0.65);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 16px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  color: var(--dark);
+}
+
+.close-btn {
+  border: none;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.cookie-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf4f1;
+}
+
+.cookie-option label {
+  font-weight: 600;
+  color: var(--dark);
+  font-size: 14.5px;
+}
+
+.cookie-option small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12.5px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: var(--white);
+  padding: 54px 8% 26px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 32px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: #cfe3dd;
+  margin-top: 12px;
+  max-width: 310px;
+}
+
+.footer-col h4 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #8ce3ce;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.footer-col ul li a {
+  color: #e6f3ef;
+  text-decoration: none;
+}
+
+.footer-col ul li a:hover {
+  color: #8ce3ce;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #b7d2ca;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  display: none;
+  z-index: 90;
+}
+
+#backToTop:hover {
+  background: var(--dark);
+}
+
+@media (max-width: 960px) {
+  .policy-container {
+    grid-template-columns: 1fr;
+  }
+
+  .toc-sidebar {
+    position: static;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    padding: 20px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .policy-content {
+    padding: 24px;
+  }
+
+  .controller-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  header, .toc-sidebar, .hero-actions, #backToTop, footer {
+    display: none !important;
+  }
+  .policy-container {
+    grid-template-columns: 1fr;
+    margin: 0;
+    padding: 0;
+  }
+  .policy-content {
+    border: none;
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo-link" aria-label="GlowMedBeauty Home">
+    <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlowMedBeauty Logo">
+      <rect width="64" height="64" rx="16" fill="#087F68"/>
+      <circle cx="32" cy="32" r="22" stroke="#8CE3CE" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M27 17H37V27H47V37H37V47H27V37H17V27H27V17Z" fill="#FFFFFF"/>
+      <path d="M32 22C34.5 26.5 37.5 29.5 42 32C37.5 34.5 34.5 37.5 32 42C29.5 37.5 26.5 34.5 22 32C26.5 29.5 29.5 26.5 32 22Z" fill="#087F68"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-title">Glow<span>MedBeauty</span></span>
+      <span class="logo-tagline">Pharma &amp; Cosmeceutical Index</span>
+    </div>
+  </a>
+
+  <button class="menu" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+
+  <nav id="navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html" class="active">Privacy Policy</a>
+  </nav>
+</header>
+
+<section class="policy-hero">
+  <div class="policy-hero-inner">
+    <span class="hero-badge">Legal &amp; Data Protection Compliance</span>
+    <h1>Privacy Policy for <span>GlowMedBeauty</span></h1>
+    <p>
+      Your privacy matters to us. This Privacy Policy explains how GlowMedBeauty, owned and operated by
+      <strong>BAKANYA DIANA</strong>, collects, uses, stores, discloses, and safeguards your personal
+      and non-personal information when you visit our website or interact with our channels.
+    </p>
+
+    <div class="meta-strip">
+      <div class="meta-pill"><strong>Effective Date:</strong> December 7, 2026</div>
+      <div class="meta-pill"><strong>Data Controller:</strong> BAKANYA DIANA</div>
+      <div class="meta-pill"><strong>Platform:</strong> GlowMedBeauty</div>
+      <div class="meta-pill"><strong>Version:</strong> 2.0 (2026)</div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openCookieModal()">Manage Cookie Preferences</button>
+      <button class="btn-outline" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+</section>
+
+<main class="policy-container">
+  <!-- TABLE OF CONTENTS -->
+  <aside class="toc-sidebar" aria-label="Privacy Policy Navigation">
+    <h3>Policy Contents</h3>
+    <ul class="toc-list">
+      <li><a href="#sec-1">1. Introduction &amp; Acceptance</a></li>
+      <li><a href="#sec-2">2. Data Controller Identity</a></li>
+      <li><a href="#sec-3">3. Information We Collect</a></li>
+      <li><a href="#sec-4">4. How We Use Information</a></li>
+      <li><a href="#sec-5">5. Legal Bases for Processing</a></li>
+      <li><a href="#sec-6">6. Educational &amp; Health Disclaimer</a></li>
+      <li><a href="#sec-7">7. Cookies &amp; Tracking Technologies</a></li>
+      <li><a href="#sec-8">8. Advertising, AdSense &amp; ads.txt</a></li>
+      <li><a href="#sec-9">9. Social Media &amp; Messaging Channels</a></li>
+      <li><a href="#sec-10">10. Data Sharing &amp; Third Parties</a></li>
+      <li><a href="#sec-11">11. Data Retention Schedule</a></li>
+      <li><a href="#sec-12">12. Information Security Measures</a></li>
+      <li><a href="#sec-13">13. International Data Transfers</a></li>
+      <li><a href="#sec-14">14. Children's Privacy</a></li>
+      <li><a href="#sec-15">15. Your Privacy &amp; Data Rights</a></li>
+      <li><a href="#sec-16">16. Updates &amp; Contact Details</a></li>
+    </ul>
+  </aside>
+
+  <!-- FULL POLICY BODY -->
+  <article class="policy-content">
+    <section class="policy-section" id="sec-1">
+      <h2><span class="section-num">1</span> Introduction &amp; Acceptance of Terms</h2>
+      <p>
+        Welcome to <strong>GlowMedBeauty</strong> ("we", "our", "us", or the "Website"). We are committed to
+        protecting the privacy, confidentiality, and security of all visitors, students, healthcare enthusiasts,
+        and users who browse our pharmaceutical and cosmeceutical database.
+      </p>
+      <p>
+        This Privacy Policy applies to all pages hosted under GlowMedBeauty—including our drug database,
+        category directory, informational articles, contact forms, and linked official social media channels.
+        By accessing or using GlowMedBeauty, you acknowledge that you have read and understood the practices
+        described in this Privacy Policy.
+      </p>
+      <div class="callout-box">
+        <strong>Notice:</strong> If you do not agree with any part of this Privacy Policy, please discontinue
+        using the Website and refrain from submitting personal details through our contact channels.
+      </div>
+    </section>
+
+    <section class="policy-section" id="sec-2">
+      <h2><span class="section-num">2</span> Data Controller &amp; Ownership</h2>
+      <p>
+        For the purposes of applicable data protection legislation, including the Uganda Data Protection and
+        Privacy Act, 2019 and international privacy frameworks (such as the GDPR where applicable), the Data
+        Controller responsible for your personal data on GlowMedBeauty is:
+      </p>
+      <ul>
+        <li><strong>Website Name:</strong> GlowMedBeauty</li>
+        <li><strong>Owner / Data Controller:</strong> BAKANYA DIANA</li>
+        <li><strong>Official WhatsApp Account:</strong> 0795649134 (+256 795 649 134)</li>
+        <li><strong>Official Instagram Account:</strong> @kyayera2026</li>
+        <li><strong>Official TikTok Account:</strong> @kyayera10</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="sec-3">
+      <h2><span class="section-num">3</span> Information We Collect</h2>
+      <p>
+        We collect only the information necessary to operate, improve, secure, and support GlowMedBeauty.
+        Depending on how you interact with us, we may collect the following categories of data:
+      </p>
+
+      <h3>3.1 Information You Voluntarily Provide</h3>
+      <ul>
+        <li><strong>Direct Communications:</strong> When you message us on WhatsApp (<strong>0795649134</strong>),
+          reach out via Instagram (<strong>@kyayera2026</strong>) or TikTok (<strong>@kyayera10</strong>),
+          or submit an inquiry via our contact page, we may receive your name, phone number, social media handle,
+          email address, and the content of your message.</li>
+        <li><strong>Feedback &amp; Suggestions:</strong> Any drug monograph corrections, product suggestions,
+          or partnership proposals you voluntarily send us.</li>
+      </ul>
+
+      <h3>3.2 Information Collected Automatically</h3>
+      <ul>
+        <li><strong>Log &amp; Device Data:</strong> IP address (anonymized where supported), browser type and version,
+          operating system, device type (mobile, tablet, desktop), screen resolution, and language preferences.</li>
+        <li><strong>Usage &amp; Interaction Data:</strong> Pages visited, time spent on pages, referring URLs,
+          clickstream navigation, and search terms entered into our local database search bar.</li>
+        <li><strong>Local Storage Preferences:</strong> Browser-side preferences such as your selected cookie
+          consent settings.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="sec-4">
+      <h2><span class="section-num">4</span> How We Use Your Information</h2>
+      <p>GlowMedBeauty uses collected information strictly for legitimate, transparent purposes:</p>
+      <ol>
+        <li><strong>Operating the Website:</strong> Delivering fast, responsive access to our pharmaceutical
+          and cosmeceutical monographs, search tools, and category filters.</li>
+        <li><strong>User Support &amp; Inquiries:</strong> Responding to questions, feedback, or collaboration
+          requests sent via WhatsApp, email, Instagram, or TikTok.</li>
+        <li><strong>Site Performance &amp; Analytics:</strong> Understanding which drug classes or skincare
+          ingredients visitors find most helpful so we can expand and verify educational content.</li>
+        <li><strong>Advertising Support:</strong> Displaying relevant, non-intrusive advertisements to keep
+          GlowMedBeauty free for students and readers (see Section 8).</li>
+        <li><strong>Security &amp; Fraud Prevention:</strong> Detecting automated scraping, spam, malicious
+          traffic, or unauthorized attempts to compromise our website infrastructure.</li>
+        <li><strong>Legal Compliance:</strong> Meeting statutory obligations and responding to lawful requests
+          from regulatory or judicial authorities.</li>
+      </ol>
+    </section>
+
+    <section class="policy-section" id="sec-5">
+      <h2><span class="section-num">5</span> Legal Bases for Processing Data</h2>
+      <p>
+        We process personal information in alignment with the principles of lawfulness, fairness, transparency,
+        purpose limitation, and data minimization under the Uganda Data Protection and Privacy Act, 2019 and
+        comparable international standards:
+      </p>
+      <ul>
+        <li><strong>Consent:</strong> Where you voluntarily contact us or accept non-essential analytics or
+          advertising cookies.</li>
+        <li><strong>Legitimate Interests:</strong> Maintaining website security, preventing abuse, and
+          analyzing aggregated traffic patterns to improve educational resources.</li>
+        <li><strong>Legal Obligation:</strong> Where processing is required to comply with applicable laws
+          or court orders.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="sec-6">
+      <h2><span class="section-num">6</span> Educational &amp; Health Information Disclaimer</h2>
+      <div class="callout-box">
+        <strong>Important Notice on Sensitive Health Data:</strong> GlowMedBeauty is an educational
+        pharmaceutical and cosmeceutical reference platform. We do <strong>not</strong> ask you to submit
+        medical records, prescriptions, lab results, or personal diagnoses on our website. Please do not send
+        confidential patient health records over public social media comments or unencrypted channels.
+      </div>
+      <p>
+        All drug dosages, mechanisms of action, shelf-life figures, contraindications, and adverse effects
+        published on GlowMedBeauty are provided for general educational reference only and do not constitute
+        medical advice, diagnosis, or treatment. Always consult a licensed pharmacist, dermatologist, or
+        physician before starting or stopping any medication or skincare regimen.
+      </p>
+    </section>
+
+    <section class="policy-section" id="sec-7">
+      <h2><span class="section-num">7</span> Cookies &amp; Tracking Technologies</h2>
+      <p>
+        Cookies are small text files placed on your browser to remember preferences and improve your browsing
+        experience. You can control or disable cookies at any time through your browser settings or via our
+        "Manage Cookie Preferences" button above.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cookie Category</th>
+              <th>Purpose</th>
+              <th>Duration</th>
+              <th>Required?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Strictly Necessary</strong></td>
+              <td>Stores your cookie consent choice and enables core page navigation and security.</td>
+              <td>Session / 12 months</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><strong>Performance &amp; Analytics</strong></td>
+              <td>Helps us measure page views, popular drug categories, and technical errors in aggregate.</td>
+              <td>Up to 24 months</td>
+              <td>Optional (Consent)</td>
+            </tr>
+            <tr>
+              <td><strong>Advertising &amp; Personalization</strong></td>
+              <td>Used by authorized ad networks to display relevant ads and limit repetitive ad impressions.</td>
+              <td>Up to 13 months</td>
+              <td>Optional (Consent)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="policy-section" id="sec-8">
+      <h2><span class="section-num">8</span> Third-Party Advertising, Google AdSense &amp; ads.txt</h2>
+      <p>
+        To keep GlowMedBeauty accessible free of charge, we may partner with third-party advertising networks,
+        including <strong>Google AdSense</strong>, and maintain an authorized sellers file at
+        <a href="ads.txt">ads.txt</a>.
+      </p>
+      <ul>
+        <li>Third-party vendors, including Google, use cookies (such as the DoubleClick/DART cookie) to serve
+          ads based on your prior visits to GlowMedBeauty or other websites on the internet.</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your
+          visit to our site and/or other sites online.</li>
+        <li>You may opt out of personalized advertising by visiting
+          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>
+          or by visiting
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>.</li>
+        <li>We do not sell your personal contact details (such as your name or phone number) to advertisers.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="sec-9">
+      <h2><span class="section-num">9</span> Social Media &amp; External Messaging Channels</h2>
+      <p>
+        GlowMedBeauty provides direct links to our official communication and social media accounts operated by
+        <strong>BAKANYA DIANA</strong>:
+      </p>
+      <ul>
+        <li><strong>WhatsApp:</strong> <a href="https://wa.me/256795649134" target="_blank" rel="noopener noreferrer">0795649134</a></li>
+        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/kyayera2026" target="_blank" rel="noopener noreferrer">@kyayera2026</a></li>
+        <li><strong>TikTok:</strong> <a href="https://www.tiktok.com/@kyayera10" target="_blank" rel="noopener noreferrer">@kyayera10</a></li>
+      </ul>
+      <p>
+        When you click these links or interact with us on WhatsApp, Instagram, or TikTok, your interactions
+        are also governed by the respective privacy policies of Meta Platforms (WhatsApp/Instagram) and
+        ByteDance (TikTok). We encourage you to review their privacy settings before sharing personal details.
+      </p>
+    </section>
+
+    <section class="policy-section" id="sec-10">
+      <h2><span class="section-num">10</span> Data Sharing &amp; Disclosure</h2>
+      <p>We respect your trust and never sell, rent, or trade your personal information. We may share limited data only in the following circumstances:</p>
+      <ul>
+        <li><strong>Hosting &amp; Infrastructure Providers:</strong> Trusted web hosting, CDN, and security
+          providers who process technical server logs solely to keep the Website online and secure.</li>
+        <li><strong>Analytics &amp; Advertising Partners:</strong> Aggregated or cookie-based identifiers
+          subject to your consent preferences.</li>
+        <li><strong>Legal &amp; Safety Requirements:</strong> If required by law, regulation, subpoena, or to
+          protect the rights, property, or safety of GlowMedBeauty, BAKANYA DIANA, or our users.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="sec-11">
+      <h2><span class="section-num">11</span> Data Retention Schedule</h2>
+      <p>We retain personal information only for as long as necessary to fulfill the purposes outlined in this policy:</p>
+      <ul>
+        <li><strong>WhatsApp, Email &amp; Social Inquiries:</strong> Retained only as long as needed to resolve
+          your question or maintain requested correspondence, after which messages are periodically archived or deleted.</li>
+        <li><strong>Server Security &amp; Access Logs:</strong> Typically retained for 30 to 90 days for
+          troubleshooting and cybersecurity monitoring.</li>
+        <li><strong>Cookie Consent Records:</strong> Stored locally in your browser for up to 12 months unless
+          cleared earlier by you.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="sec-12">
+      <h2><span class="section-num">12</span> Information Security Measures</h2>
+      <p>
+        We implement reasonable administrative, technical, and organizational safeguards to protect data
+        against unauthorized access, alteration, disclosure, or destruction. These measures include:
+      </p>
+      <ul>
+        <li>HTTPS/TLS encryption for data transmitted between your browser and our web server.</li>
+        <li>Minimal data collection—our drug database search runs directly in your browser without storing
+          your personal medical searches on an external profile.</li>
+        <li>Restricted access controls on official GlowMedBeauty accounts managed by BAKANYA DIANA.</li>
+      </ul>
+      <p>
+        While we strive to protect your information, no method of electronic transmission or storage is 100%
+        secure, and we cannot guarantee absolute security.
+      </p>
+    </section>
+
+    <section class="policy-section" id="sec-13">
+      <h2><span class="section-num">13</span> International Data Transfers</h2>
+      <p>
+        GlowMedBeauty is accessible globally. Third-party service providers (such as web hosts, Google AdSense,
+        WhatsApp, Instagram, and TikTok) may process technical data on servers located outside Uganda. Where
+        such transfers occur, we rely on reputable providers that implement recognized data-protection standards.
+      </p>
+    </section>
+
+    <section class="policy-section" id="sec-14">
+      <h2><span class="section-num">14</span> Children's Privacy</h2>
+      <p>
+        GlowMedBeauty is intended for general educational audiences, pharmacy/medical students, and adults.
+        We do not knowingly collect personally identifiable information from children under the age of 13
+        (or under 18 without parental/guardian consent where required by local law). If you believe a child
+        has provided us with personal data, please contact us immediately so we can delete it.
+      </p>
+    </section>
+
+    <section class="policy-section" id="sec-15">
+      <h2><span class="section-num">15</span> Your Privacy &amp; Data Rights</h2>
+      <p>Depending on your jurisdiction, you have the right to:</p>
+      <ul>
+        <li><strong>Right of Access:</strong> Request confirmation of whether we hold personal data about you
+          and request a copy.</li>
+        <li><strong>Right to Rectification:</strong> Request correction of inaccurate or incomplete personal information.</li>
+        <li><strong>Right to Erasure:</strong> Request deletion of personal messages or contact records we hold about you.</li>
+        <li><strong>Right to Withdraw Consent:</strong> Opt out of optional cookies or future communications at any time.</li>
+        <li><strong>Right to Lodge a Complaint:</strong> Contact the Personal Data Protection Office (PDPO) in
+          Uganda or your local supervisory authority if you believe your data rights have been infringed.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section" id="sec-16">
+      <h2><span class="section-num">16</span> Policy Updates &amp; Contact Information</h2>
+      <p>
+        We may update this Privacy Policy periodically to reflect new legal requirements, website features, or
+        advertising practices. When we make changes, we will revise the "Effective Date" at the top of this page.
+      </p>
+      <p>
+        If you have any questions, data-deletion requests, or privacy concerns regarding GlowMedBeauty, please
+        contact the Website Owner and Data Controller directly:
+      </p>
+
+      <div class="controller-grid">
+        <div class="controller-card">
+          <h4>Website Owner / Data Controller</h4>
+          <p>BAKANYA DIANA — GlowMedBeauty</p>
+        </div>
+        <div class="controller-card">
+          <h4>WhatsApp Support</h4>
+          <a href="https://wa.me/256795649134" target="_blank" rel="noopener noreferrer">0795649134 (+256 795 649 134)</a>
+        </div>
+        <div class="controller-card">
+          <h4>Instagram</h4>
+          <a href="https://www.instagram.com/kyayera2026" target="_blank" rel="noopener noreferrer">@kyayera2026</a>
+        </div>
+        <div class="controller-card">
+          <h4>TikTok</h4>
+          <a href="https://www.tiktok.com/@kyayera10" target="_blank" rel="noopener noreferrer">@kyayera10</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<!-- COOKIE PREFERENCES MODAL -->
+<div class="modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitle">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="cookieModalTitle">Cookie Preferences</h3>
+      <button class="close-btn" onclick="closeCookieModal()" aria-label="Close">×</button>
+    </div>
+
+    <div class="cookie-option">
+      <div>
+        <label>Strictly Necessary Cookies</label>
+        <small>Required for core site navigation and security.</small>
+      </div>
+      <input type="checkbox" checked disabled>
+    </div>
+
+    <div class="cookie-option">
+      <div>
+        <label for="analyticsToggle">Performance &amp; Analytics</label>
+        <small>Helps us improve drug monograph search and layout.</small>
+      </div>
+      <input type="checkbox" id="analyticsToggle" checked>
+    </div>
+
+    <div class="cookie-option">
+      <div>
+        <label for="adsToggle">Advertising Cookies</label>
+        <small>Supports free access via relevant AdSense ads.</small>
+      </div>
+      <input type="checkbox" id="adsToggle" checked>
+    </div>
+
+    <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+      <button class="btn-outline" onclick="closeCookieModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveCookiePreferences()">Save Preferences</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORGANISED FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-link">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlowMedBeauty Footer Logo">
+          <rect width="64" height="64" rx="16" fill="#087F68"/>
+          <circle cx="32" cy="32" r="22" stroke="#8CE3CE" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M27 17H37V27H47V37H37V47H27V37H17V27H27V17Z" fill="#FFFFFF"/>
+          <path d="M32 22C34.5 26.5 37.5 29.5 42 32C37.5 34.5 34.5 37.5 32 42C29.5 37.5 26.5 34.5 22 32C26.5 29.5 29.5 26.5 32 22Z" fill="#087F68"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title" style="color:#8ce3ce;">Glow<span style="color:#ffffff;">MedBeauty</span></span>
+          <span class="logo-tagline" style="color:#b7d2ca;">Operated by BAKANYA DIANA</span>
+        </div>
+      </div>
+      <p>
+        Educational pharmaceutical and cosmeceutical reference platform. Information provided is for
+        learning purposes only and does not replace professional medical advice.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us (about.html)</a></li>
+        <li><a href="contact.html">Contact Us (contact.html)</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal &amp; Compliance</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy (privacy.html)</a></li>
+        <li><a href="ads.txt">Ads Transparency (ads.txt)</a></li>
+        <li><a href="javascript:void(0)" onclick="openCookieModal()">Cookie Settings</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect With Us</h4>
+      <ul>
+        <li><a href="https://wa.me/256795649134" target="_blank" rel="noopener noreferrer">WhatsApp: 0795649134</a></li>
+        <li><a href="https://www.instagram.com/kyayera2026" target="_blank" rel="noopener noreferrer">Instagram: @kyayera2026</a></li>
+        <li><a href="https://www.tiktok.com/@kyayera10" target="_blank" rel="noopener noreferrer">TikTok: @kyayera10</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 GlowMedBeauty — BAKANYA DIANA. All rights reserved.</span>
+    <span>Educational information only. Consult a licensed pharmacist or physician before use.</span>
+  </div>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navigation").classList.toggle("active");
+}
+
+function openCookieModal() {
+  const saved = JSON.parse(localStorage.getItem("glowmed_cookie_prefs") || "{}");
+  if (typeof saved.analytics === "boolean") {
+    document.getElementById("analyticsToggle").checked = saved.analytics;
+  }
+  if (typeof saved.ads === "boolean") {
+    document.getElementById("adsToggle").checked = saved.ads;
+  }
+  document.getElementById("cookieModal").style.display = "flex";
+}
+
+function closeCookieModal() {
+  document.getElementById("cookieModal").style.display = "none";
+}
+
+function saveCookiePreferences() {
+  const prefs = {
+    necessary: true,
+    analytics: document.getElementById("analyticsToggle").checked,
+    ads: document.getElementById("adsToggle").checked,
+    updatedAt: new Date().toISOString()
+  };
+  localStorage.setItem("glowmed_cookie_prefs", JSON.stringify(prefs));
+  closeCookieModal();
+  alert("Your GlowMedBeauty cookie preferences have been saved.");
+}
+
+window.addEventListener("scroll", function () {
+  const btn = document.getElementById("backToTop");
+  btn.style.display = window.scrollY > 350 ? "block" : "none";
+});
+
+window.onclick = function (event) {
+  if (event.target === document.getElementById("cookieModal")) {
+    closeCookieModal();
+  }
+};
+</script>
+
+</body>
+</html>
