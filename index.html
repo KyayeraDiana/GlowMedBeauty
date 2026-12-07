@@ -1,19 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlowMed | Pharmaceutical & Cosmeceutical Database</title>
+<title>GlowMed | Pharmaceutical &amp; Cosmeceutical Database</title>
 
 <style>
 :root {
   --green: #087f68;
+  --green-hover: #066351;
   --dark: #123b35;
   --light: #eaf7f3;
+  --soft-bg: #f7fbf9;
   --white: #ffffff;
   --text: #263b38;
-  --muted: #6b7e79;
+  --muted: #5c706b;
+  --border: #d3e2dc;
+  --shadow: 0 4px 18px rgba(18, 59, 53, 0.06);
 }
 
 * {
@@ -22,38 +25,65 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: Arial, sans-serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
   color: var(--text);
-  background: #f7fbf9;
+  background: var(--soft-bg);
   line-height: 1.6;
 }
 
+/* HEADER & LOGO */
 header {
-  background: white;
-  padding: 18px 7%;
+  background: var(--white);
+  padding: 14px 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2px 12px #0000000d;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
 }
 
-.logo {
-  font-size: 27px;
-  font-weight: bold;
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-title {
+  font-size: 24px;
+  font-weight: 800;
   color: var(--green);
+  letter-spacing: -0.4px;
 }
 
-.logo span {
+.logo-title span {
   color: var(--dark);
+}
+
+.logo-tagline {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
 }
 
 nav {
   display: flex;
-  gap: 22px;
+  gap: 24px;
   align-items: center;
 }
 
@@ -61,6 +91,8 @@ nav a {
   text-decoration: none;
   color: var(--text);
   font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s ease;
 }
 
 nav a:hover {
@@ -71,25 +103,39 @@ nav a:hover {
   display: none;
   border: 0;
   background: none;
-  font-size: 25px;
+  font-size: 26px;
+  color: var(--dark);
   cursor: pointer;
 }
 
+/* HERO */
 .hero {
-  padding: 90px 8%;
-  background: linear-gradient(120deg, #e6f7f1, #f8fbfa);
+  padding: 85px 8%;
+  background: linear-gradient(125deg, #e4f6ef 0%, #f8fbfa 100%);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 40px;
+  gap: 42px;
 }
 
 .hero-content {
   max-width: 650px;
 }
 
+.hero-badge {
+  display: inline-block;
+  background: var(--white);
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
 .hero h1 {
-  font-size: clamp(36px, 5vw, 58px);
+  font-size: clamp(34px, 4.8vw, 54px);
   color: var(--dark);
   line-height: 1.15;
 }
@@ -99,41 +145,69 @@ nav a:hover {
 }
 
 .hero p {
-  margin: 22px 0;
-  font-size: 18px;
+  margin: 20px 0 26px;
+  font-size: 17px;
   color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .primary-btn {
   display: inline-block;
   background: var(--green);
-  color: white;
-  padding: 13px 25px;
+  color: var(--white);
+  padding: 13px 26px;
   border-radius: 8px;
   text-decoration: none;
   border: none;
   cursor: pointer;
   font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s ease;
 }
 
 .primary-btn:hover {
   background: var(--dark);
 }
 
-.hero-image {
-  width: 40%;
-  max-width: 440px;
-  border-radius: 20px;
-  object-fit: cover;
+.secondary-btn {
+  display: inline-block;
+  background: var(--white);
+  color: var(--dark);
+  padding: 13px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
+.secondary-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.hero-image {
+  width: 42%;
+  max-width: 450px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+/* SECTIONS */
 section {
-  padding: 65px 8%;
+  padding: 68px 8%;
 }
 
 .section-title {
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 36px;
 }
 
 .section-title h2 {
@@ -144,19 +218,21 @@ section {
 .section-title p {
   color: var(--muted);
   margin-top: 8px;
+  font-size: 16px;
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 24px;
 }
 
 .feature-card {
-  background: white;
+  background: var(--white);
   padding: 28px;
   border-radius: 14px;
-  box-shadow: 0 4px 18px #00000009;
+  box-shadow: var(--shadow);
+  border: 1px solid #edf4f1;
 }
 
 .feature-card h3 {
@@ -165,99 +241,215 @@ section {
 }
 
 .icon {
-  font-size: 35px;
+  font-size: 34px;
   margin-bottom: 12px;
 }
 
+/* DATABASE & SEARCH BAR WITH CATEGORY DROPDOWN */
 .database {
   background: var(--light);
 }
 
-.search-area {
-  max-width: 800px;
-  margin: auto;
+.search-wrapper {
+  max-width: 920px;
+  margin: 0 auto 24px;
+}
+
+.search-bar-box {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(8, 127, 104, 0.08);
+  overflow: hidden;
 }
 
-.search-area input,
-.search-area select {
-  padding: 14px;
-  border: 1px solid #d3e2dc;
-  border-radius: 8px;
-  background: white;
-  font-size: 15px;
-}
-
-.search-area input {
+.search-input-group {
   flex: 1;
-  min-width: 200px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-right: 1px solid var(--border);
 }
 
-.search-area select {
-  min-width: 180px;
+.search-icon {
+  color: var(--muted);
+  font-size: 18px;
+  margin-right: 10px;
+}
+
+.search-input-group input {
+  width: 100%;
+  padding: 16px 6px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--text);
+  background: transparent;
+}
+
+.category-dropdown-group {
+  position: relative;
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+  background: #f3faf7;
+}
+
+.category-dropdown-group select {
+  width: 100%;
+  height: 100%;
+  padding: 16px 42px 16px 16px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.dropdown-arrow {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.category-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.cat-pill {
+  background: var(--white);
+  color: var(--dark);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cat-pill:hover,
+.cat-pill.active {
+  background: var(--green);
+  color: var(--white);
+  border-color: var(--green);
+}
+
+.results-meta {
+  max-width: 1200px;
+  margin: 22px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .results {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin-top: 35px;
+  margin-top: 18px;
 }
 
 .product-card {
-  background: white;
+  background: var(--white);
   padding: 24px;
   border-radius: 12px;
-  box-shadow: 0 4px 14px #00000008;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e4efeb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
 }
 
 .product-card .tag {
   display: inline-block;
   background: var(--light);
   color: var(--green);
-  padding: 5px 10px;
+  padding: 4px 10px;
   border-radius: 20px;
-  font-size: 12px;
-  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.product-card .tag.sub {
+  background: #f0f4f8;
+  color: var(--dark);
 }
 
 .product-card h3 {
   color: var(--dark);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
+  font-size: 20px;
 }
 
 .product-card p {
-  font-size: 14px;
-  margin-bottom: 9px;
+  font-size: 13.5px;
+  margin-bottom: 7px;
+  color: var(--text);
+}
+
+.product-card p strong {
+  color: var(--dark);
 }
 
 .details-btn {
-  margin-top: 12px;
+  margin-top: 14px;
   background: transparent;
   color: var(--green);
   border: 1px solid var(--green);
-  padding: 9px 14px;
+  padding: 10px 14px;
   border-radius: 7px;
   cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  width: 100%;
 }
 
 .details-btn:hover {
   background: var(--green);
-  color: white;
+  color: var(--white);
 }
 
 .no-results {
   text-align: center;
   grid-column: 1 / -1;
-  padding: 30px;
+  padding: 36px;
+  background: var(--white);
+  border-radius: 12px;
+  color: var(--muted);
 }
 
+/* ABOUT */
 .about {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 44px;
 }
 
 .about-content {
@@ -267,72 +459,210 @@ section {
 .about-content h2 {
   font-size: 32px;
   color: var(--dark);
-  margin-bottom: 15px;
+  margin-bottom: 16px;
+}
+
+.about-content p {
+  margin-bottom: 14px;
+  color: var(--text);
 }
 
 .about-image {
-  width: 40%;
-  border-radius: 15px;
+  width: 42%;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
 }
 
+/* CONTACT */
 .contact {
   background: var(--light);
   text-align: center;
 }
 
-.contact a {
-  color: var(--green);
+.contact-cards {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
+.contact-card {
+  background: var(--white);
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.contact-card h4 {
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.contact-card a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.contact-card a:hover {
+  text-decoration: underline;
+}
+
+/* ORGANISED FOOTER */
 footer {
   background: var(--dark);
-  color: white;
-  text-align: center;
-  padding: 28px;
+  color: var(--white);
+  padding: 54px 8% 26px;
 }
 
-footer p {
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 32px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-brand p {
   font-size: 14px;
-  margin: 5px;
+  color: #cfe3dd;
+  margin-top: 12px;
+  max-width: 310px;
 }
 
+.footer-col h4 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #8ce3ce;
+  margin-bottom: 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.footer-col ul li a {
+  color: #e6f3ef;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #8ce3ce;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #b7d2ca;
+}
+
+/* MODAL */
 .modal {
   display: none;
   position: fixed;
   inset: 0;
-  background: #0009;
-  z-index: 20;
+  background: rgba(10, 28, 25, 0.68);
+  z-index: 200;
   justify-content: center;
   align-items: center;
   padding: 20px;
 }
 
 .modal-content {
-  background: white;
-  padding: 30px;
-  border-radius: 14px;
-  max-width: 500px;
+  background: var(--white);
+  padding: 32px;
+  border-radius: 16px;
+  max-width: 640px;
   width: 100%;
-  max-height: 85vh;
+  max-height: 88vh;
   overflow-y: auto;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
 }
 
-.close {
-  float: right;
-  cursor: pointer;
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  color: var(--dark);
   font-size: 24px;
 }
 
-@media(max-width: 800px) {
+.close {
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--muted);
+  border: none;
+  background: none;
+}
+
+.close:hover {
+  color: var(--dark);
+}
+
+.modal-detail-row {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: #f7fbf9;
+  border-left: 3px solid var(--green);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.modal-detail-row strong {
+  color: var(--dark);
+  display: block;
+  margin-bottom: 3px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 960px) {
+  .features,
+  .results,
+  .contact-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
   nav {
     display: none;
     position: absolute;
-    top: 70px;
+    top: 74px;
     left: 0;
     width: 100%;
-    background: white;
-    padding: 20px;
+    background: var(--white);
+    padding: 20px 7%;
     flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   }
 
   nav.active {
@@ -343,15 +673,33 @@ footer p {
     display: block;
   }
 
-  .hero, .about {
+  .hero,
+  .about {
     flex-direction: column;
   }
 
-  .hero-image, .about-image {
+  .hero-image,
+  .about-image {
     width: 100%;
   }
 
-  .features, .results {
+  .search-bar-box {
+    flex-direction: column;
+  }
+
+  .search-input-group {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .category-dropdown-group {
+    min-width: 100%;
+  }
+
+  .features,
+  .results,
+  .contact-cards,
+  .footer-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -361,13 +709,25 @@ footer p {
 <body>
 
 <header>
-  <div class="logo">Glow<span>Med</span> ✦</div>
+  <a href="#home" class="logo-link" aria-label="GlowMed Home">
+    <!-- Professional Inline SVG Logo -->
+    <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlowMed Logo">
+      <rect width="64" height="64" rx="16" fill="#087F68"/>
+      <circle cx="32" cy="32" r="22" stroke="#8CE3CE" stroke-width="2" stroke-dasharray="4 3"/>
+      <path d="M27 17H37V27H47V37H37V47H27V37H17V27H27V17Z" fill="#FFFFFF"/>
+      <path d="M32 22C34.5 26.5 37.5 29.5 42 32C37.5 34.5 34.5 37.5 32 42C29.5 37.5 26.5 34.5 22 32C26.5 29.5 29.5 26.5 32 22Z" fill="#087F68"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-title">Glow<span>Med</span></span>
+      <span class="logo-tagline">Pharma &amp; Cosmeceutical Index</span>
+    </div>
+  </a>
 
-  <button class="menu" onclick="toggleMenu()">☰</button>
+  <button class="menu" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
 
   <nav id="navigation">
     <a href="#home">Home</a>
-    <a href="#services">Services</a>
+    <a href="#services">Categories</a>
     <a href="#database">Drug Database</a>
     <a href="#about">About Us</a>
     <a href="#contact">Contact</a>
@@ -377,31 +737,28 @@ footer p {
 <!-- HOME -->
 <section class="hero" id="home">
   <div class="hero-content">
-    <h1>Discover the world of
-      <span>Pharmaceuticals & Beauty.</span>
-    </h1>
-
+    <span class="hero-badge">100+ Verified Drug &amp; Skincare Monographs</span>
+    <h1>Discover the world of <span>Pharmaceuticals &amp; Beauty.</span></h1>
     <p>
-      Your trusted digital destination for exploring
-      pharmaceutical drugs, cosmeceutical products,
-      skincare ingredients and scientific health information.
+      Your trusted digital destination for exploring pharmaceutical drugs, cosmeceutical products,
+      dosages, mechanisms of action, shelf life, contraindications, brand names, and scientific health information.
     </p>
-
-    <a href="#database" class="primary-btn">
-      Explore Our Database →
-    </a>
+    <div class="hero-actions">
+      <a href="#database" class="primary-btn">Explore Drug Database →</a>
+      <a href="#services" class="secondary-btn">Browse Categories</a>
+    </div>
   </div>
 
   <img class="hero-image"
-  src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900"
-  alt="Skincare products">
+    src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900"
+    alt="Skincare and pharmaceutical formulations">
 </section>
 
-<!-- SERVICES -->
+<!-- SERVICES / CATEGORIES -->
 <section id="services">
   <div class="section-title">
     <h2>Explore Our Categories</h2>
-    <p>Knowledge, science and beauty in one platform.</p>
+    <p>Knowledge, clinical pharmacology, and evidence-based skincare in one platform.</p>
   </div>
 
   <div class="features">
@@ -409,8 +766,8 @@ footer p {
       <div class="icon">💊</div>
       <h3>Pharmaceuticals</h3>
       <p>
-        Explore medicines, generic names, drug classes,
-        indications, precautions and adverse effects.
+        Explore medicines across analgesics, antibiotics, cardiovascular, antidiabetic, respiratory,
+        gastrointestinal, and CNS classes with dosages, mechanisms, and contraindications.
       </p>
     </div>
 
@@ -418,17 +775,17 @@ footer p {
       <div class="icon">🧴</div>
       <h3>Cosmeceuticals</h3>
       <p>
-        Discover active skincare ingredients, their
-        benefits, uses and possible skin reactions.
+        Discover active dermatological and skincare ingredients, their mechanisms,
+        shelf life, benefits, and possible skin reactions.
       </p>
     </div>
 
     <div class="feature-card">
       <div class="icon">🔬</div>
-      <h3>Health Knowledge</h3>
+      <h3>Clinical Reference</h3>
       <p>
-        Learn about pharmaceutical science, skin health,
-        ingredients and evidence-based information.
+        Compare generic names, brand names, shelf-life stability, adverse effects,
+        and safety precautions in a searchable monograph format.
       </p>
     </div>
   </div>
@@ -438,21 +795,56 @@ footer p {
 <section class="database" id="database">
   <div class="section-title">
     <h2>GlowMed Knowledge Database</h2>
-    <p>Search and explore pharmaceutical and cosmeceutical information.</p>
+    <p>Search by drug name, generic name, brand name, or select a medicine category from the dropdown.</p>
   </div>
 
-  <div class="search-area">
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="Search drug or ingredient..."
-      oninput="filterDatabase()">
+  <div class="search-wrapper">
+    <div class="search-bar-box">
+      <div class="search-input-group">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search drug, generic, brand name, or mechanism..."
+          oninput="filterDatabase()">
+      </div>
 
-    <select id="categoryFilter" onchange="filterDatabase()">
-      <option value="All">All Categories</option>
-      <option value="Pharmaceutical">Pharmaceuticals</option>
-      <option value="Cosmeceutical">Cosmeceuticals</option>
-    </select>
+      <div class="category-dropdown-group">
+        <select id="categoryFilter" aria-label="Select medicine category" onchange="jumpToCategory(this.value)">
+          <option value="All">All Medicine Categories (100)</option>
+          <option value="Analgesics &amp; Antipyretics">Analgesics &amp; Antipyretics</option>
+          <option value="Antibiotics &amp; Antimicrobials">Antibiotics &amp; Antimicrobials</option>
+          <option value="Antivirals &amp; Antifungals">Antivirals &amp; Antifungals</option>
+          <option value="Cardiovascular &amp; Antihypertensives">Cardiovascular &amp; Antihypertensives</option>
+          <option value="Antidiabetics &amp; Endocrine">Antidiabetics &amp; Endocrine</option>
+          <option value="Respiratory &amp; Antihistamines">Respiratory &amp; Antihistamines</option>
+          <option value="Gastrointestinal">Gastrointestinal</option>
+          <option value="CNS &amp; Psychiatry">CNS &amp; Psychiatry</option>
+          <option value="Dermatologicals &amp; Cosmeceuticals">Dermatologicals &amp; Cosmeceuticals</option>
+          <option value="Vitamins &amp; Supplements">Vitamins &amp; Supplements</option>
+        </select>
+        <span class="dropdown-arrow">▼</span>
+      </div>
+    </div>
+
+    <div class="category-quick-links" id="categoryQuickLinks">
+      <a href="#database" class="cat-pill active" onclick="selectCategoryLink(event, 'All')">All</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Analgesics & Antipyretics')">Analgesics</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Antibiotics & Antimicrobials')">Antibiotics</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Antivirals & Antifungals')">Antivirals &amp; Antifungals</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Cardiovascular & Antihypertensives')">Cardiovascular</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Antidiabetics & Endocrine')">Antidiabetics</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Respiratory & Antihistamines')">Respiratory</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Gastrointestinal')">Gastrointestinal</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'CNS & Psychiatry')">CNS &amp; Psychiatry</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Dermatologicals & Cosmeceuticals')">Cosmeceuticals</a>
+      <a href="#database" class="cat-pill" onclick="selectCategoryLink(event, 'Vitamins & Supplements')">Vitamins</a>
+    </div>
+  </div>
+
+  <div class="results-meta">
+    <span id="resultsCount">Showing 100 entries</span>
+    <span id="activeCategoryLabel">Category: All Medicine Categories</span>
   </div>
 
   <div class="results" id="results"></div>
@@ -462,305 +854,1720 @@ footer p {
 <section class="about" id="about">
   <div class="about-content">
     <h2>About GlowMed</h2>
-
     <p>
-      GlowMed is a digital knowledge platform designed
-      to bridge the gap between pharmaceutical science
+      GlowMed is a digital knowledge platform designed to bridge the gap between pharmaceutical science
       and cosmetic skincare.
     </p>
-
-    <br>
-
     <p>
-      Our mission is to make pharmaceutical and
-      cosmeceutical information easier to access,
-      understand and explore.
+      Our mission is to make pharmaceutical and cosmeceutical information—including dosages, mechanisms of action,
+      shelf life, contraindications, adverse effects, generic names, and brand names—easier to access and understand.
     </p>
-
-    <br>
-
     <p>
-      Whether you are a pharmacy student, healthcare
-      professional or skincare enthusiast, GlowMed
-      provides a starting point for learning.
+      Whether you are a pharmacy student, healthcare professional, or skincare enthusiast, GlowMed
+      provides an organized starting point for evidence-based learning.
     </p>
   </div>
 
   <img class="about-image"
-  src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
-  alt="Medical research">
+    src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+    alt="Medical and pharmaceutical research">
 </section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="section-title">
     <h2>Connect With GlowMed</h2>
-    <p>Have a question or suggestion? We would love to hear from you.</p>
+    <p>Have a question, clinical suggestion, or partnership inquiry? Reach out directly.</p>
   </div>
 
-  <p>Email: <a href="mailto:info@glowmed.example">
-    Contact GlowMed
-  </a></p>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <h4>Email</h4>
+      <p><a href="mailto:rurangiradiana@gmail.com">rurangiradiana@gmail.com</a></p>
+    </div>
+    <div class="contact-card">
+      <h4>WhatsApp</h4>
+      <p><a href="https://wa.me/256795659134" target="_blank" rel="noopener noreferrer">+256 795 659 134 (0795659134)</a></p>
+    </div>
+    <div class="contact-card">
+      <h4>Social Media</h4>
+      <p>
+        <a href="https://www.tiktok.com/@kyayera10" target="_blank" rel="noopener noreferrer">TikTok: @kyayera10</a><br>
+        <a href="https://www.instagram.com/kyayera2026" target="_blank" rel="noopener noreferrer">Instagram: @kyayera2026</a>
+      </p>
+    </div>
+  </div>
 </section>
 
+<!-- ORGANISED FOOTER -->
 <footer>
-  <h2>GlowMed ✦</h2>
-  <p>Where Pharmaceutical Science Meets Beauty.</p>
-  <p>© 2026 GlowMed. All rights reserved.</p>
-  <p>Educational information only. Not a substitute for professional medical advice.</p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-link">
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GlowMed Footer Logo">
+          <rect width="64" height="64" rx="16" fill="#087F68"/>
+          <circle cx="32" cy="32" r="22" stroke="#8CE3CE" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M27 17H37V27H47V37H37V47H27V37H17V27H27V17Z" fill="#FFFFFF"/>
+          <path d="M32 22C34.5 26.5 37.5 29.5 42 32C37.5 34.5 34.5 37.5 32 42C29.5 37.5 26.5 34.5 22 32C26.5 29.5 29.5 26.5 32 22Z" fill="#087F68"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title" style="color:#8ce3ce;">Glow<span style="color:#ffffff;">Med</span></span>
+          <span class="logo-tagline" style="color:#b7d2ca;">Science Meets Beauty</span>
+        </div>
+      </div>
+      <p>
+        Educational pharmaceutical and cosmeceutical reference database. Information provided is for
+        learning purposes only and does not replace professional medical advice.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#database">Drug Database</a></li>
+        <li><a href="about.html">About Us (about.html)</a></li>
+        <li><a href="contact.html">Contact Us (contact.html)</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal &amp; Compliance</h4>
+      <ul>
+        <li><a href="privacy.hml">Privacy Policy (privacy.hml)</a></li>
+        <li><a href="ads.txt">Ads Transparency (ads.txt)</a></li>
+        <li><a href="#services">Medicine Categories</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect With Us</h4>
+      <ul>
+        <li><a href="https://wa.me/256795659134" target="_blank" rel="noopener noreferrer">WhatsApp: 0795659134</a></li>
+        <li><a href="https://www.tiktok.com/@kyayera10" target="_blank" rel="noopener noreferrer">TikTok: @kyayera10</a></li>
+        <li><a href="https://www.instagram.com/kyayera2026" target="_blank" rel="noopener noreferrer">Instagram: @kyayera2026</a></li>
+        <li><a href="mailto:rurangiradiana@gmail.com">Email: rurangiradiana@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 GlowMed. All rights reserved.</span>
+    <span>Educational information only. Consult a licensed pharmacist or physician before use.</span>
+  </div>
 </footer>
 
 <!-- DETAILS POPUP -->
 <div class="modal" id="detailsModal">
   <div class="modal-content">
-    <span class="close" onclick="closeModal()">×</span>
+    <div class="modal-header">
+      <h2 id="modalTitle">Drug Monograph</h2>
+      <button class="close" onclick="closeModal()" aria-label="Close modal">×</button>
+    </div>
     <div id="modalDetails"></div>
   </div>
 </div>
 
 <script>
-
-// SAMPLE DATABASE
-// These entries demonstrate the website structure.
-// Verify all clinical information before publishing.
+// GLOWMED 100-DRUG & COSMECEUTICAL DATABASE
+// Verify clinical dosing against local formulary guidelines before prescribing.
 
 const database = [
+  // 1-10: ANALGESICS & ANTIPYRETICS
+  {
+    name: "Paracetamol",
+    generic: "Acetaminophen",
+    brandNames: "Panadol, Tylenol, Calpol, Cetamol",
+    category: "Analgesics & Antipyretics",
+    class: "Analgesic and antipyretic",
+    use: "Relief of mild to moderate pain and reduction of fever.",
+    dosage: "Adults: 500 mg to 1,000 mg every 4–6 hours (max 4,000 mg/day). Children: 10–15 mg/kg every 4–6 hours.",
+    mechanism: "Inhibits prostaglandin synthesis primarily in the central nervous system (COX inhibition) and acts on hypothalamic heat-regulating centers.",
+    shelfLife: "36 months when stored below 25°C in a dry place.",
+    contraindications: "Severe hepatic impairment, acute liver failure, known hypersensitivity to paracetamol.",
+    effects: "Hepatotoxicity in overdose, rare skin rashes, thrombocytopenia.",
+    precautions: "Avoid exceeding maximum daily dose; caution in chronic alcohol use or malnutrition."
+  },
+  {
+    name: "Ibuprofen",
+    generic: "Ibuprofen",
+    brandNames: "Brufen, Advil, Motrin, Nurofen",
+    category: "Analgesics & Antipyretics",
+    class: "Non-steroidal anti-inflammatory drug (NSAID)",
+    use: "Relief of pain, fever, arthritis, dysmenorrhea, and musculoskeletal inflammation.",
+    dosage: "Adults: 200–400 mg every 4–6 hours (max 1,200 mg OTC or 2,400 mg Rx/day). Take with food.",
+    mechanism: "Non-selective reversible inhibition of cyclooxygenase-1 (COX-1) and cyclooxygenase-2 (COX-2), reducing prostaglandin production.",
+    shelfLife: "36 months in airtight containers below 25°C.",
+    contraindications: "Active peptic ulceration, severe heart failure, third trimester of pregnancy, NSAID-induced asthma.",
+    effects: "Gastric irritation, GI bleeding, renal impairment, elevated blood pressure.",
+    precautions: "Use lowest effective dose for shortest duration; monitor renal function in elderly."
+  },
+  {
+    name: "Diclofenac",
+    generic: "Diclofenac sodium / potassium",
+    brandNames: "Voltaren, Cataflam, Voltarol",
+    category: "Analgesics & Antipyretics",
+    class: "Non-steroidal anti-inflammatory drug (NSAID)",
+    use: "Acute pain, osteoarthritis, rheumatoid arthritis, gout, and postoperative inflammation.",
+    dosage: "Adults: 50 mg two to three times daily (max 150 mg/day). Topical gel: apply 2–4 g up to 4 times daily.",
+    mechanism: "Potent inhibitor of COX-1 and COX-2 enzymes, decreasing prostaglandin and thromboxane synthesis.",
+    shelfLife: "36 months below 30°C; protect from moisture.",
+    contraindications: "History of GI bleeding, ischemic heart disease, cerebrovascular disease, severe hepatic or renal failure.",
+    effects: "Dyspepsia, peptic ulcer, elevated liver transaminases, cardiovascular thrombotic events.",
+    precautions: "Avoid prolonged systemic use; consider gastroprotection with a proton pump inhibitor."
+  },
+  {
+    name: "Naproxen",
+    generic: "Naproxen",
+    brandNames: "Aleve, Naprosyn, Anaprox",
+    category: "Analgesics & Antipyretics",
+    class: "Non-steroidal anti-inflammatory drug (NSAID)",
+    use: "Chronic arthritis, tendinitis, acute gout, migraine, and menstrual cramps.",
+    dosage: "Adults: 250–500 mg twice daily (max 1,000–1,250 mg/day).",
+    mechanism: "Reversibly inhibits COX-1 and COX-2 enzymes, reducing peripheral and central prostaglandin synthesis.",
+    shelfLife: "36 months at room temperature (15–30°C).",
+    contraindications: "Active GI ulcer, severe renal impairment, CABG surgery perioperative pain, aspirin allergy.",
+    effects: "Heartburn, nausea, GI ulceration, fluid retention, dizziness.",
+    precautions: "Take with food or milk; monitor blood pressure and kidney function."
+  },
+  {
+    name: "Aspirin",
+    generic: "Acetylsalicylic acid",
+    brandNames: "Disprin, Bayer Aspirin, Ecotrin, Cardiprin",
+    category: "Analgesics & Antipyretics",
+    class: "Salicylate / Antiplatelet",
+    use: "Mild pain, fever, and low-dose prophylaxis of myocardial infarction and ischemic stroke.",
+    dosage: "Analgesic: 300–600 mg every 4–6 hours. Antiplatelet: 75–100 mg once daily.",
+    mechanism: "Irreversibly acetylates COX-1 and COX-2, blocking thromboxane A2 synthesis in platelets and prostaglandins.",
+    shelfLife: "24–36 months; discard if a strong vinegar odor develops.",
+    contraindications: "Children under 16 (Reye's syndrome risk), active bleeding disorders, severe peptic ulcer.",
+    effects: "GI bleeding, tinnitus (in high doses), bronchospasm, bruising.",
+    precautions: "Discontinue 7 days before major elective surgery if clinically appropriate."
+  },
+  {
+    name: "Tramadol",
+    generic: "Tramadol hydrochloride",
+    brandNames: "Ultram, Tramal, Tramacet",
+    category: "Analgesics & Antipyretics",
+    class: "Opioid analgesic",
+    use: "Moderate to moderately severe acute or chronic pain.",
+    dosage: "Adults: 50–100 mg every 4–6 hours as needed (max 400 mg/day).",
+    mechanism: "Weak mu-opioid receptor agonist and inhibitor of serotonin and norepinephrine reuptake.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Acute intoxication with alcohol or sedatives, uncontrolled epilepsy, concurrent MAOI use.",
+    effects: "Nausea, dizziness, constipation, drowsiness, seizure risk, dependence.",
+    precautions: "Avoid abrupt discontinuation; risk of serotonin syndrome with SSRIs."
+  },
+  {
+    name: "Celecoxib",
+    generic: "Celecoxib",
+    brandNames: "Celebrex",
+    category: "Analgesics & Antipyretics",
+    class: "Selective COX-2 inhibitor (NSAID)",
+    use: "Osteoarthritis, rheumatoid arthritis, ankylosing spondylitis, and acute pain.",
+    dosage: "Adults: 100–200 mg once or twice daily (max 400 mg/day).",
+    mechanism: "Selectively inhibits COX-2 enzyme, reducing inflammatory prostaglandins while sparing gastric COX-1.",
+    shelfLife: "36 months at 20–25°C.",
+    contraindications: "Sulfonamide allergy, severe heart failure, active GI bleeding, ischemic heart disease.",
+    effects: "Hypertension, peripheral edema, dyspepsia, cardiovascular risk.",
+    precautions: "Use lowest effective dose; monitor blood pressure."
+  },
+  {
+    name: "Meloxicam",
+    generic: "Meloxicam",
+    brandNames: "Mobic, Movalis",
+    category: "Analgesics & Antipyretics",
+    class: "Preferential COX-2 NSAID",
+    use: "Symptomatic treatment of osteoarthritis and rheumatoid arthritis.",
+    dosage: "Adults: 7.5–15 mg once daily.",
+    mechanism: "Preferentially inhibits COX-2 over COX-1 at therapeutic doses, reducing joint inflammation.",
+    shelfLife: "36 months in a dry place below 25°C.",
+    contraindications: "Active peptic ulcer, severe renal or hepatic failure, third trimester pregnancy.",
+    effects: "Abdominal pain, diarrhea, edema, headache.",
+    precautions: "Do not exceed 15 mg daily; avoid combining with other NSAIDs."
+  },
+  {
+    name: "Codeine Phosphate",
+    generic: "Codeine phosphate",
+    brandNames: "Solpadeine (combo), Tylenol #3 (combo)",
+    category: "Analgesics & Antipyretics",
+    class: "Opioid analgesic / Antitussive",
+    use: "Mild to moderate pain and suppression of dry cough.",
+    dosage: "Adults: 15–60 mg every 4–6 hours (max 240 mg/day).",
+    mechanism: "Converted via CYP2D6 to morphine, acting on mu-opioid receptors in the CNS.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Children under 12, ultra-rapid CYP2D6 metabolizers, respiratory depression, paralytic ileus.",
+    effects: "Constipation, sedation, nausea, respiratory depression.",
+    precautions: "Avoid driving if drowsy; short-term use to prevent dependence."
+  },
+  {
+    name: "Morphine Sulfate",
+    generic: "Morphine sulfate",
+    brandNames: "MS Contin, Oramorph, Sevredol",
+    category: "Analgesics & Antipyretics",
+    class: "Strong opioid analgesic",
+    use: "Severe acute pain, cancer pain, and acute pulmonary edema.",
+    dosage: "Adults (immediate release): 5–20 mg orally every 4 hours; titrate individually.",
+    mechanism: "Full agonist at mu-opioid receptors in brain and spinal cord, inhibiting ascending pain pathways.",
+    shelfLife: "36 months in a locked, dry storage area below 25°C.",
+    contraindications: "Severe respiratory depression, acute bronchial asthma, paralytic ileus, head injury with raised ICP.",
+    effects: "Respiratory depression, severe constipation, miosis, sedation, physical dependence.",
+    precautions: "Co-prescribe stimulant laxative; keep naloxone accessible in high-risk settings."
+  },
 
-{
- name: "Paracetamol",
- generic: "Acetaminophen",
- category: "Pharmaceutical",
- class: "Analgesic and antipyretic",
- use: "Relief of mild to moderate pain and fever.",
- effects: "Possible adverse effects include liver injury in overdose and rare allergic reactions.",
- precautions: "Avoid exceeding recommended doses. Seek professional advice where liver disease is present."
-},
+  // 11-22: ANTIBIOTICS & ANTIMICROBIALS
+  {
+    name: "Amoxicillin",
+    generic: "Amoxicillin",
+    brandNames: "Amoxil, Trimox, Moxatag",
+    category: "Antibiotics & Antimicrobials",
+    class: "Aminopenicillin antibiotic",
+    use: "Respiratory tract infections, otitis media, urinary tract infections, and H. pylori eradication.",
+    dosage: "Adults: 250–500 mg every 8 hours or 875 mg every 12 hours for 5–10 days.",
+    mechanism: "Binds penicillin-binding proteins (PBPs) to inhibit bacterial cell wall peptidoglycan cross-linking.",
+    shelfLife: "36 months (capsules); reconstituted suspension lasts 7–14 days.",
+    contraindications: "Penicillin or beta-lactam hypersensitivity.",
+    effects: "Diarrhea, nausea, maculopapular rash, anaphylaxis (rare).",
+    precautions: "Complete full prescribed course; adjust dose in severe renal impairment."
+  },
+  {
+    name: "Amoxicillin-Clavulanate",
+    generic: "Amoxicillin + Clavulanic acid",
+    brandNames: "Augmentin, Clavulin, Co-amoxiclav",
+    category: "Antibiotics & Antimicrobials",
+    class: "Beta-lactam / Beta-lactamase inhibitor",
+    use: "Sinusitis, community-acquired pneumonia, bite wounds, and complicated UTIs.",
+    dosage: "Adults: 500/125 mg every 8 hours or 875/125 mg every 12 hours with food.",
+    mechanism: "Amoxicillin inhibits cell wall synthesis while clavulanate irreversibly blocks beta-lactamase enzymes.",
+    shelfLife: "24 months in foil packaging; reconstituted suspension 7 days refrigerated (2–8°C).",
+    contraindications: "Penicillin allergy, history of co-amoxiclav-associated cholestatic jaundice.",
+    effects: "Diarrhea, candidiasis, nausea, rare hepatotoxicity.",
+    precautions: "Take at the start of a meal to minimize GI upset."
+  },
+  {
+    name: "Azithromycin",
+    generic: "Azithromycin",
+    brandNames: "Zithromax, Zmax, Azithro",
+    category: "Antibiotics & Antimicrobials",
+    class: "Macrolide antibiotic",
+    use: "Atypical pneumonia, chlamydia, acute bronchitis, and traveler's diarrhea.",
+    dosage: "Adults: 500 mg on Day 1, then 250 mg daily Days 2–5; or 1 g single dose for chlamydia.",
+    mechanism: "Binds to the 50S ribosomal subunit, inhibiting bacterial protein synthesis.",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "Macrolide hypersensitivity, history of cholestatic jaundice with prior azithromycin.",
+    effects: "Abdominal cramping, diarrhea, nausea, QT interval prolongation.",
+    precautions: "Caution in patients with arrhythmias or concurrent QT-prolonging drugs."
+  },
+  {
+    name: "Ciprofloxacin",
+    generic: "Ciprofloxacin",
+    brandNames: "Cipro, Ciprobay, Ciloxan",
+    category: "Antibiotics & Antimicrobials",
+    class: "Fluoroquinolone antibiotic",
+    use: "Complicated UTIs, typhoid fever, prostatitis, and severe bacterial gastroenteritis.",
+    dosage: "Adults: 250–750 mg orally every 12 hours depending on infection severity.",
+    mechanism: "Inhibits bacterial DNA gyrase and topoisomerase IV, halting DNA replication.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "Fluoroquinolone hypersensitivity, concurrent tizanidine use, history of tendonitis from quinolones.",
+    effects: "Tendon rupture, photosensitivity, CNS dizziness, peripheral neuropathy, C. difficile diarrhea.",
+    precautions: "Avoid taking with dairy or calcium/iron supplements within 2 hours; stay hydrated."
+  },
+  {
+    name: "Doxycycline",
+    generic: "Doxycycline hyclate / monohydrate",
+    brandNames: "Vibramycin, Doryx, Oracea",
+    category: "Antibiotics & Antimicrobials",
+    class: "Tetracycline antibiotic",
+    use: "Acne vulgaris, malaria prophylaxis, chlamydia, Lyme disease, and atypical respiratory infections.",
+    dosage: "Adults: 100 mg once or twice daily. Take with a full glass of water while upright.",
+    mechanism: "Binds the 30S ribosomal subunit, blocking aminoacyl-tRNA attachment and protein synthesis.",
+    shelfLife: "36 months protected from light and moisture.",
+    contraindications: "Pregnancy, breastfeeding (prolonged use), children under 8 years (tooth discoloration).",
+    effects: "Esophageal irritation, photosensitivity, nausea, vaginal candidiasis.",
+    precautions: "Remain upright for 30 minutes after swallowing; use sunscreen."
+  },
+  {
+    name: "Metronidazole",
+    generic: "Metronidazole",
+    brandNames: "Flagyl, MetroGel",
+    category: "Antibiotics & Antimicrobials",
+    class: "Nitroimidazole antibiotic / antiprotozoal",
+    use: "Anaerobic bacterial infections, trichomoniasis, giardiasis, amoebiasis, and bacterial vaginosis.",
+    dosage: "Adults: 400–500 mg every 8 hours for 5–7 days; 2 g single dose for trichomoniasis.",
+    mechanism: "Reduced by anaerobic organisms into cytotoxic free radicals that damage microbial DNA.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "First trimester pregnancy (for trichomoniasis), hypersensitivity to nitroimidazoles.",
+    effects: "Metallic taste, nausea, dark urine, disulfiram-like reaction with alcohol.",
+    precautions: "Strictly avoid alcohol during treatment and for 48 hours afterward."
+  },
+  {
+    name: "Ceftriaxone",
+    generic: "Ceftriaxone sodium",
+    brandNames: "Rocephin",
+    category: "Antibiotics & Antimicrobials",
+    class: "Third-generation cephalosporin",
+    use: "Bacterial meningitis, severe pneumonia, gonorrhea, sepsis, and pelvic inflammatory disease.",
+    dosage: "Adults: 1–2 g IV or IM once daily (up to 4 g/day for meningitis).",
+    mechanism: "Inhibits bacterial cell wall synthesis by binding PBPs; resistant to many beta-lactamases.",
+    shelfLife: "36 months dry powder; use reconstituted solution within 6–24 hours.",
+    contraindications: "Cephalosporin allergy, premature neonates, neonates receiving IV calcium.",
+    effects: "Injection site pain, diarrhea, biliary sludging, hypersensitivity rash.",
+    precautions: "Never mix with calcium-containing IV solutions (e.g., Ringer's lactate)."
+  },
+  {
+    name: "Cephalexin",
+    generic: "Cephalexin",
+    brandNames: "Keflex, Ceporex",
+    category: "Antibiotics & Antimicrobials",
+    class: "First-generation cephalosporin",
+    use: "Skin and soft tissue infections, streptococcal pharyngitis, and uncomplicated UTIs.",
+    dosage: "Adults: 250–500 mg every 6–12 hours for 7–10 days.",
+    mechanism: "Inhibits mucopeptide synthesis in the bacterial cell wall.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Severe cephalosporin or immediate-type penicillin anaphylaxis.",
+    effects: "Diarrhea, dyspepsia, mild rash, vaginitis.",
+    precautions: "Reduce dose in severe renal impairment."
+  },
+  {
+    name: "Clindamycin",
+    generic: "Clindamycin hydrochloride / phosphate",
+    brandNames: "Dalacin C, Cleocin",
+    category: "Antibiotics & Antimicrobials",
+    class: "Lincosamide antibiotic",
+    use: "Anaerobic infections, severe skin infections, dental abscesses, and topical acne.",
+    dosage: "Oral: 150–450 mg every 6 hours. Topical 1% gel: apply thin layer twice daily.",
+    mechanism: "Binds 50S ribosomal subunit, suppressing bacterial protein synthesis.",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "History of antibiotic-associated colitis or lincosamide hypersensitivity.",
+    effects: "Diarrhea, C. difficile-associated colitis, abdominal pain, skin dryness (topical).",
+    precautions: "Discontinue immediately if severe watery or bloody diarrhea develops."
+  },
+  {
+    name: "Co-trimoxazole",
+    generic: "Sulfamethoxazole + Trimethoprim",
+    brandNames: "Bactrim, Septrin, Cotrim",
+    category: "Antibiotics & Antimicrobials",
+    class: "Sulfonamide / Dihydrofolate reductase inhibitor",
+    use: "Urinary tract infections, Pneumocystis jirovecii pneumonia (PCP), and shigellosis.",
+    dosage: "Adults: 800/160 mg (double strength) every 12 hours.",
+    mechanism: "Synergistically blocks two sequential steps in bacterial folic acid synthesis.",
+    shelfLife: "36 months protected from light and moisture.",
+    contraindications: "Sulfonamide allergy, megaloblastic anemia from folate deficiency, neonates under 6 weeks.",
+    effects: "Rash, hyperkalemia, photosensitivity, Stevens-Johnson syndrome (rare), bone marrow suppression.",
+    precautions: "Maintain high fluid intake to prevent crystalluria."
+  },
+  {
+    name: "Nitrofurantoin",
+    generic: "Nitrofurantoin",
+    brandNames: "Macrobid, Macrodantin, Furadantin",
+    category: "Antibiotics & Antimicrobials",
+    class: "Urinary tract antiseptic",
+    use: "Uncomplicated lower urinary tract infections (cystitis) and UTI prophylaxis.",
+    dosage: "Adults: 100 mg modified-release twice daily for 5–7 days with food.",
+    mechanism: "Reduced by bacterial flavoproteins to reactive intermediates that damage ribosomal proteins and DNA.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "eGFR < 30 mL/min, G6PD deficiency, term pregnancy (38–42 weeks).",
+    effects: "Brownish urine discoloration, nausea, pulmonary fibrosis (with long-term use).",
+    precautions: "Not effective for pyelonephritis or systemic infections."
+  },
+  {
+    name: "Artemether-Lumefantrine",
+    generic: "Artemether + Lumefantrine",
+    brandNames: "Coartem, Riamet, Lonart",
+    category: "Antibiotics & Antimicrobials",
+    class: "Artemisinin-based combination antimalarial (ACT)",
+    use: "Treatment of uncomplicated Plasmodium falciparum malaria.",
+    dosage: "Adults (>35 kg): 4 tablets (80/480 mg) at 0, 8, 24, 36, 48, and 60 hours with fatty food.",
+    mechanism: "Artemether rapidly clears parasites via free-radical damage; lumefantrine prevents recrudescence by inhibiting heme detoxification.",
+    shelfLife: "24–36 months below 30°C.",
+    contraindications: "First trimester pregnancy (unless no alternative), severe malaria, strong CYP3A4 inducers.",
+    effects: "Headache, dizziness, anorexia, palpitations, QT prolongation.",
+    precautions: "Must be taken with food or milk to ensure adequate lumefantrine absorption."
+  },
 
-{
- name: "Amoxicillin",
- generic: "Amoxicillin",
- category: "Pharmaceutical",
- class: "Penicillin antibiotic",
- use: "Treatment of susceptible bacterial infections.",
- effects: "Possible effects include diarrhoea, nausea and allergic reactions.",
- precautions: "Check for penicillin allergy. Antibiotics should only be used when appropriately prescribed."
-},
+  // 23-30: ANTIVIRALS & ANTIFUNGALS
+  {
+    name: "Acyclovir",
+    generic: "Acyclovir",
+    brandNames: "Zovirax, Acivir",
+    category: "Antivirals & Antifungals",
+    class: "Nucleoside analogue antiviral",
+    use: "Herpes simplex (cold sores, genital herpes), herpes zoster (shingles), and varicella.",
+    dosage: "Genital herpes: 400 mg three times daily for 7–10 days. Shingles: 800 mg five times daily for 7 days.",
+    mechanism: "Phosphorylated by viral thymidine kinase and inhibits viral DNA polymerase, terminating DNA chain elongation.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Hypersensitivity to acyclovir or valacyclovir.",
+    effects: "Nausea, headache, diarrhea, crystalluria/nephrotoxicity (high-dose IV).",
+    precautions: "Ensure adequate hydration; adjust dose in renal impairment."
+  },
+  {
+    name: "Valacyclovir",
+    generic: "Valacyclovir hydrochloride",
+    brandNames: "Valtrex",
+    category: "Antivirals & Antifungals",
+    class: "Nucleoside analogue prodrug",
+    use: "Herpes zoster, genital herpes, and cold sores.",
+    dosage: "Shingles: 1,000 mg three times daily for 7 days. Cold sores: 2,000 mg twice daily for 1 day.",
+    mechanism: "Rapidly converted to acyclovir, inhibiting herpesvirus DNA polymerase.",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "Hypersensitivity to valacyclovir.",
+    effects: "Headache, nausea, abdominal pain, rare thrombotic microangiopathy in immunocompromised.",
+    precautions: "Adjust dosage in renal dysfunction."
+  },
+  {
+    name: "Oseltamivir",
+    generic: "Oseltamivir phosphate",
+    brandNames: "Tamiflu",
+    category: "Antivirals & Antifungals",
+    class: "Neuraminidase inhibitor",
+    use: "Treatment and prophylaxis of Influenza A and B.",
+    dosage: "Adults: 75 mg twice daily for 5 days (start within 48 hours of symptom onset).",
+    mechanism: "Inhibits viral neuraminidase enzyme, preventing release of new virions from infected host cells.",
+    shelfLife: "60 months (capsules) below 25°C.",
+    contraindications: "Hypersensitivity to oseltamivir.",
+    effects: "Nausea, vomiting, headache, rare neuropsychiatric events.",
+    precautions: "Take with food to reduce nausea."
+  },
+  {
+    name: "Fluconazole",
+    generic: "Fluconazole",
+    brandNames: "Diflucan, Flucazol",
+    category: "Antivirals & Antifungals",
+    class: "Triazole antifungal",
+    use: "Vaginal candidiasis, oral thrush, esophageal candidiasis, and cryptococcal meningitis.",
+    dosage: "Vaginal candidiasis: 150 mg single oral dose. Systemic: 200–400 mg daily.",
+    mechanism: "Inhibits fungal cytochrome P450 enzyme 14-alpha-demethylase, blocking ergosterol synthesis.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "Concurrent cisapride/terfenadine, triazole hypersensitivity, pregnancy (high chronic doses).",
+    effects: "Headache, nausea, abdominal pain, elevated liver enzymes, QT prolongation.",
+    precautions: "Monitor LFTs during prolonged therapy; significant CYP2C9/CYP3A4 drug interactions."
+  },
+  {
+    name: "Clotrimazole",
+    generic: "Clotrimazole",
+    brandNames: "Canesten, Lotrimin",
+    category: "Antivirals & Antifungals",
+    class: "Imidazole topical/vaginal antifungal",
+    use: "Athlete's foot, ringworm, jock itch, cutaneous candidiasis, and vaginal yeast infections.",
+    dosage: "Topical 1% cream: apply twice daily for 2–4 weeks. Vaginal pessary: 500 mg single dose or 100 mg for 6 nights.",
+    mechanism: "Inhibits ergosterol synthesis, disrupting fungal cell membrane permeability.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Hypersensitivity to clotrimazole or formulation excipients.",
+    effects: "Mild local burning, redness, or irritation.",
+    precautions: "Vaginal creams may weaken latex condoms."
+  },
+  {
+    name: "Terbinafine",
+    generic: "Terbinafine hydrochloride",
+    brandNames: "Lamisil",
+    category: "Antivirals & Antifungals",
+    class: "Allylamine antifungal",
+    use: "Onychomycosis (nail fungus), tinea pedis, and tinea corporis.",
+    dosage: "Oral: 250 mg once daily (6 weeks fingernails, 12 weeks toenails). Topical 1%: once or twice daily.",
+    mechanism: "Inhibits squalene epoxidase, causing toxic squalene accumulation and ergosterol depletion.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Chronic or active liver disease (for oral use), hypersensitivity.",
+    effects: "GI upset, taste disturbance, headache, rare hepatotoxicity.",
+    precautions: "Check baseline liver function tests before oral therapy."
+  },
+  {
+    name: "Ketoconazole",
+    generic: "Ketoconazole",
+    brandNames: "Nizoral",
+    category: "Antivirals & Antifungals",
+    class: "Imidazole antifungal",
+    use: "Topical shampoo/cream for seborrheic dermatitis, dandruff, and tinea versicolor.",
+    dosage: "2% shampoo: apply to scalp for 3–5 minutes twice weekly for 2–4 weeks.",
+    mechanism: "Blocks fungal lanosterol 14-alpha-demethylase, impairing cell membrane ergosterol.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Hypersensitivity; oral ketoconazole is restricted due to severe hepatotoxicity.",
+    effects: "Local scalp dryness, oiliness, or mild irritation.",
+    precautions: "Avoid contact with eyes; rinse thoroughly."
+  },
+  {
+    name: "Itraconazole",
+    generic: "Itraconazole",
+    brandNames: "Sporanox",
+    category: "Antivirals & Antifungals",
+    class: "Triazole antifungal",
+    use: "Systemic mycoses, aspergillosis, histoplasmosis, and nail fungal infections.",
+    dosage: "Adults: 100–200 mg once or twice daily with a full meal.",
+    mechanism: "Inhibits fungal CYP450-dependent ergosterol synthesis.",
+    shelfLife: "24–36 months below 25°C.",
+    contraindications: "Ventricular dysfunction/heart failure, pregnancy (for nail infections), strong CYP3A4 substrates.",
+    effects: "Nausea, edema, hypertension, hepatotoxicity.",
+    precautions: "Capsules require gastric acid for absorption; avoid concurrent PPIs if using capsules."
+  },
 
-{
- name: "Ibuprofen",
- generic: "Ibuprofen",
- category: "Pharmaceutical",
- class: "Non-steroidal anti-inflammatory drug",
- use: "Relief of pain, inflammation and fever.",
- effects: "Possible effects include stomach irritation, ulcers and kidney problems.",
- precautions: "Caution in people with kidney disease, stomach ulcers or certain cardiovascular conditions."
-},
+  // 31-44: CARDIOVASCULAR & ANTIHYPERTENSIVES
+  {
+    name: "Amlodipine",
+    generic: "Amlodipine besylate",
+    brandNames: "Norvasc, Amlokind, Istin",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Dihydropyridine calcium channel blocker",
+    use: "Hypertension and chronic stable or vasospastic angina.",
+    dosage: "Adults: 5 mg once daily; may increase to 10 mg once daily.",
+    mechanism: "Inhibits L-type calcium ion influx into vascular smooth muscle and myocardium, causing peripheral arterial vasodilation.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "Severe hypotension, cardiogenic shock, severe aortic stenosis.",
+    effects: "Peripheral ankle edema, flushing, headache, palpitations.",
+    precautions: "Lower starting dose (2.5 mg) in elderly or hepatic impairment."
+  },
+  {
+    name: "Lisinopril",
+    generic: "Lisinopril",
+    brandNames: "Zestril, Prinivil",
+    category: "Cardiovascular & Antihypertensives",
+    class: "ACE inhibitor",
+    use: "Hypertension, heart failure, post-myocardial infarction, and diabetic nephropathy.",
+    dosage: "Adults: 10 mg once daily initially; maintenance 20–40 mg once daily.",
+    mechanism: "Inhibits angiotensin-converting enzyme, reducing angiotensin II and aldosterone while increasing bradykinin.",
+    shelfLife: "36 months at 20–25°C.",
+    contraindications: "Pregnancy, history of angioedema, bilateral renal artery stenosis, concurrent sacubitril/valsartan.",
+    effects: "Dry persistent cough, hyperkalemia, dizziness, angioedema (rare).",
+    precautions: "Monitor serum creatinine and potassium within 2 weeks of initiation."
+  },
+  {
+    name: "Losartan",
+    generic: "Losartan potassium",
+    brandNames: "Cozaar, Losakar",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Angiotensin II receptor blocker (ARB)",
+    use: "Hypertension, diabetic nephropathy, and stroke risk reduction in left ventricular hypertrophy.",
+    dosage: "Adults: 50 mg once daily (range 25–100 mg/day).",
+    mechanism: "Selectively blocks AT1 receptors, preventing vasoconstriction and aldosterone secretion.",
+    shelfLife: "36 months protected from light and moisture.",
+    contraindications: "Pregnancy, severe hepatic impairment, concurrent aliskiren in diabetes.",
+    effects: "Dizziness, hyperkalemia, fatigue, hypotension.",
+    precautions: "Preferred alternative when ACE inhibitors cause a dry cough."
+  },
+  {
+    name: "Atorvastatin",
+    generic: "Atorvastatin calcium",
+    brandNames: "Lipitor, Atorva, Sortis",
+    category: "Cardiovascular & Antihypertensives",
+    class: "HMG-CoA reductase inhibitor (Statin)",
+    use: "Hypercholesterolemia and primary/secondary prevention of cardiovascular events.",
+    dosage: "Adults: 10–80 mg once daily at any time of day.",
+    mechanism: "Competitively inhibits HMG-CoA reductase in the liver, upregulating LDL receptors and lowering LDL-C.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Active liver disease, unexplained persistent transaminase elevations, pregnancy, breastfeeding.",
+    effects: "Myalgia (muscle aches), elevated liver enzymes, mild GI upset, rare rhabdomyolysis.",
+    precautions: "Report unexplained muscle pain or dark urine immediately; avoid excessive grapefruit juice."
+  },
+  {
+    name: "Rosuvastatin",
+    generic: "Rosuvastatin calcium",
+    brandNames: "Crestor",
+    category: "Cardiovascular & Antihypertensives",
+    class: "HMG-CoA reductase inhibitor (Statin)",
+    use: "Dyslipidemia, hypertriglyceridemia, and atherosclerotic cardiovascular risk reduction.",
+    dosage: "Adults: 5–40 mg once daily.",
+    mechanism: "Potently inhibits hepatic HMG-CoA reductase, reducing cholesterol synthesis and increasing LDL clearance.",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "Active liver disease, pregnancy, breastfeeding, severe renal impairment (40 mg dose).",
+    effects: "Myalgia, headache, proteinuria (high doses), elevated transaminases.",
+    precautions: "Start at 5 mg in Asian patients due to higher systemic exposure."
+  },
+  {
+    name: "Metoprolol",
+    generic: "Metoprolol tartrate / succinate",
+    brandNames: "Lopressor, Toprol-XL, Betaloc",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Cardioselective beta-1 blocker",
+    use: "Hypertension, angina, heart failure, arrhythmias, and post-MI survival.",
+    dosage: "Hypertension: 50–200 mg daily (succinate once daily; tartrate twice daily).",
+    mechanism: "Selectively blocks cardiac beta-1 adrenergic receptors, decreasing heart rate, contractility, and renin release.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "Severe bradycardia, second- or third-degree AV block, decompensated heart failure, cardiogenic shock.",
+    effects: "Fatigue, bradycardia, cold extremities, dizziness.",
+    precautions: "Never stop abruptly; taper over 1–2 weeks to avoid rebound angina."
+  },
+  {
+    name: "Bisoprolol",
+    generic: "Bisoprolol fumarate",
+    brandNames: "Concor, Zebeta",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Cardioselective beta-1 blocker",
+    use: "Stable chronic heart failure, hypertension, and angina pectoris.",
+    dosage: "Heart failure: start 1.25 mg once daily, titrate to 10 mg. Hypertension: 5–10 mg once daily.",
+    mechanism: "High beta-1 receptor selectivity reduces myocardial oxygen demand and sympathetic drive.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Acute heart failure, severe bradycardia, sick sinus syndrome, severe hypotension.",
+    effects: "Bradycardia, fatigue, headache, mild hypotension.",
+    precautions: "Monitor heart rate and blood pressure during dose titration."
+  },
+  {
+    name: "Furosemide",
+    generic: "Furosemide",
+    brandNames: "Lasix, Frusimide",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Loop diuretic",
+    use: "Edema associated with heart failure, cirrhosis, renal disease, and acute pulmonary edema.",
+    dosage: "Adults: 20–80 mg orally once or twice daily (higher doses in renal failure).",
+    mechanism: "Inhibits the Na-K-2Cl cotransporter in the thick ascending limb of the loop of Henle.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Anuria, severe hypokalemia, severe hyponatremia, hepatic coma.",
+    effects: "Hypokalemia, dehydration, hypotension, hyperuricemia, ototoxicity (high IV doses).",
+    precautions: "Monitor electrolytes and renal function; take morning dose to avoid nocturia."
+  },
+  {
+    name: "Hydrochlorothiazide",
+    generic: "Hydrochlorothiazide (HCTZ)",
+    brandNames: "Microzide, Esidrex",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Thiazide diuretic",
+    use: "Mild to moderate hypertension and mild fluid retention.",
+    dosage: "Adults: 12.5–25 mg once daily in the morning.",
+    mechanism: "Inhibits sodium-chloride reabsorption in the distal convoluted tubule, reducing blood volume.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Anuria, severe sulfonamide allergy, refractory hypokalemia.",
+    effects: "Hypokalemia, hyponatremia, hyperuricemia (gout), photosensitivity, mild hyperglycemia.",
+    precautions: "Check serum electrolytes periodically; wear sun protection."
+  },
+  {
+    name: "Spironolactone",
+    generic: "Spironolactone",
+    brandNames: "Aldactone",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Potassium-sparing diuretic / Aldosterone antagonist",
+    use: "Heart failure, resistant hypertension, ascites in cirrhosis, PCOS, and hormonal acne.",
+    dosage: "Heart failure: 25–50 mg once daily. Ascites: 100–200 mg daily.",
+    mechanism: "Competitively antagonizes aldosterone receptors in the distal renal tubule and blocks androgen receptors.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Hyperkalemia, Addison's disease, severe renal impairment, pregnancy.",
+    effects: "Hyperkalemia, gynecomastia, menstrual irregularities, dizziness.",
+    precautions: "Monitor serum potassium and creatinine, especially with ACE inhibitors."
+  },
+  {
+    name: "Clopidogrel",
+    generic: "Clopidogrel bisulfate",
+    brandNames: "Plavix, Clopilet",
+    category: "Cardiovascular & Antihypertensives",
+    class: "P2Y12 antiplatelet agent",
+    use: "Acute coronary syndrome, post-stent placement, peripheral arterial disease, and stroke prevention.",
+    dosage: "Adults: 75 mg once daily (300–600 mg loading dose in ACS).",
+    mechanism: "Irreversibly blocks P2Y12 ADP receptors on platelets, inhibiting platelet aggregation.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Active pathological bleeding (e.g., peptic ulcer, intracranial hemorrhage).",
+    effects: "Bruising, epistaxis, GI bleeding, rare thrombotic thrombocytopenic purpura.",
+    precautions: "Avoid omeprazole/esomeprazole (reduces CYP2C19 activation); pantoprazole is preferred."
+  },
+  {
+    name: "Warfarin",
+    generic: "Warfarin sodium",
+    brandNames: "Coumadin, Marevan",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Vitamin K antagonist anticoagulant",
+    use: "Atrial fibrillation, deep vein thrombosis (DVT), pulmonary embolism, and mechanical heart valves.",
+    dosage: "Individualized based on INR (typically 2–10 mg once daily; target INR 2.0–3.0).",
+    mechanism: "Inhibits vitamin K epoxide reductase, reducing synthesis of clotting factors II, VII, IX, X.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Pregnancy, active major bleeding, severe uncontrolled hypertension, recent neurosurgery.",
+    effects: "Bleeding/hemorrhage, bruising, rare skin necrosis.",
+    precautions: "Regular INR monitoring required; maintain consistent dietary vitamin K intake."
+  },
+  {
+    name: "Rivaroxaban",
+    generic: "Rivaroxaban",
+    brandNames: "Xarelto",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Direct Factor Xa inhibitor (DOAC)",
+    use: "Stroke prevention in non-valvular AF, treatment and prevention of DVT/PE.",
+    dosage: "AF: 20 mg once daily with evening meal. DVT/PE: 15 mg twice daily for 21 days, then 20 mg daily.",
+    mechanism: "Directly and selectively inhibits Factor Xa, blocking thrombin generation.",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "Active clinically significant bleeding, hepatic disease with coagulopathy, pregnancy.",
+    effects: "Bleeding, anemia, bruising.",
+    precautions: "15 mg and 20 mg tablets must be taken with food for full absorption."
+  },
+  {
+    name: "Nitroglycerin",
+    generic: "Glyceryl trinitrate",
+    brandNames: "Nitrostat, Nitrolingual, GTN",
+    category: "Cardiovascular & Antihypertensives",
+    class: "Organic nitrate vasodilator",
+    use: "Rapid relief and prophylaxis of acute angina pectoris.",
+    dosage: "Sublingual: 0.3–0.6 mg under the tongue at onset of pain; repeat every 5 min up to 3 doses.",
+    mechanism: "Converted to nitric oxide, relaxing vascular smooth muscle (primarily venous capacitance vessels).",
+    shelfLife: "24 months in original amber glass bottle; discard 8 weeks after opening (for some brands).",
+    contraindications: "Concurrent PDE-5 inhibitors (sildenafil, tadalafil), severe hypotension, raised intracranial pressure.",
+    effects: "Throbbing headache, flushing, orthostatic hypotension, reflex tachycardia.",
+    precautions: "Sit down before taking; call emergency services if pain persists after 3 doses."
+  },
 
-{
- name: "Cetirizine",
- generic: "Cetirizine",
- category: "Pharmaceutical",
- class: "Antihistamine",
- use: "Relief of allergic symptoms such as sneezing and itching.",
- effects: "May cause drowsiness, dry mouth and fatigue.",
- precautions: "Check kidney function and possible interactions where relevant."
-},
+  // 45-54: ANTIDIABETICS & ENDOCRINE
+  {
+    name: "Metformin",
+    generic: "Metformin hydrochloride",
+    brandNames: "Glucophage, Diabex, Metfor",
+    category: "Antidiabetics & Endocrine",
+    class: "Biguanide antidiabetic",
+    use: "First-line treatment for Type 2 diabetes mellitus and polycystic ovary syndrome (PCOS).",
+    dosage: "Adults: Start 500 mg once or twice daily with meals; titrate up to 2,000–2,550 mg/day.",
+    mechanism: "Decreases hepatic gluconeogenesis, reduces intestinal glucose absorption, and improves peripheral insulin sensitivity.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "eGFR < 30 mL/min, acute metabolic acidosis, severe tissue hypoxia/sepsis.",
+    effects: "Diarrhea, nausea, metallic taste, vitamin B12 deficiency, very rare lactic acidosis.",
+    precautions: "Take with meals; temporarily hold before iodinated contrast procedures if renal function is reduced."
+  },
+  {
+    name: "Gliclazide",
+    generic: "Gliclazide",
+    brandNames: "Diamicron, Diamicron MR",
+    category: "Antidiabetics & Endocrine",
+    class: "Sulfonylurea",
+    use: "Type 2 diabetes mellitus when diet and metformin are insufficient.",
+    dosage: "Modified release: 30–120 mg once daily with breakfast.",
+    mechanism: "Binds SUR1 receptors on pancreatic beta cells, closing K-ATP channels and stimulating insulin release.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "Type 1 diabetes, diabetic ketoacidosis, severe renal or hepatic failure, pregnancy.",
+    effects: "Hypoglycemia, weight gain, mild GI upset.",
+    precautions: "Do not skip meals after taking; educate patient on recognizing hypoglycemia."
+  },
+  {
+    name: "Glimepiride",
+    generic: "Glimepiride",
+    brandNames: "Amaryl",
+    category: "Antidiabetics & Endocrine",
+    class: "Sulfonylurea",
+    use: "Type 2 diabetes mellitus.",
+    dosage: "Adults: 1–4 mg once daily before or with breakfast (max 8 mg/day).",
+    mechanism: "Stimulates pancreatic beta-cell insulin secretion and enhances peripheral insulin sensitivity.",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "Type 1 diabetes, ketoacidosis, sulfonamide hypersensitivity.",
+    effects: "Hypoglycemia, dizziness, weight gain.",
+    precautions: "Start at 1 mg in elderly or renally impaired patients."
+  },
+  {
+    name: "Sitagliptin",
+    generic: "Sitagliptin phosphate",
+    brandNames: "Januvia",
+    category: "Antidiabetics & Endocrine",
+    class: "DPP-4 inhibitor",
+    use: "Type 2 diabetes mellitus (monotherapy or combination).",
+    dosage: "Adults: 100 mg once daily (reduce to 50 mg or 25 mg in renal impairment).",
+    mechanism: "Inhibits dipeptidyl peptidase-4, prolonging incretin (GLP-1/GIP) activity to boost glucose-dependent insulin release.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "History of serious hypersensitivity (anaphylaxis/angioedema) to sitagliptin.",
+    effects: "Nasopharyngitis, headache, rare acute pancreatitis, joint pain.",
+    precautions: "Discontinue if severe persistent abdominal pain suggests pancreatitis."
+  },
+  {
+    name: "Empagliflozin",
+    generic: "Empagliflozin",
+    brandNames: "Jardiance",
+    category: "Antidiabetics & Endocrine",
+    class: "SGLT2 inhibitor",
+    use: "Type 2 diabetes, heart failure (HFrEF/HFpEF), and chronic kidney disease.",
+    dosage: "Adults: 10–25 mg once daily in the morning.",
+    mechanism: "Inhibits sodium-glucose cotransporter-2 in proximal renal tubules, promoting urinary glucose excretion.",
+    shelfLife: "36 months at 25°C.",
+    contraindications: "Type 1 diabetes, dialysis, history of ketoacidosis.",
+    effects: "Genital mycotic infections, UTIs, polyuria, euglycemic diabetic ketoacidosis (rare).",
+    precautions: "Maintain good hydration and genital hygiene; hold during acute illness/surgery."
+  },
+  {
+    name: "Insulin Glargine",
+    generic: "Insulin glargine",
+    brandNames: "Lantus, Toujeo, Basaglar",
+    category: "Antidiabetics & Endocrine",
+    class: "Long-acting basal insulin analogue",
+    use: "Type 1 and Type 2 diabetes mellitus for 24-hour basal glycemic control.",
+    dosage: "Subcutaneous once daily at the same time; individualized (e.g., 10 units or 0.2 units/kg start).",
+    mechanism: "Forms microprecipitates in subcutaneous tissue, slowly releasing insulin to promote glucose uptake.",
+    shelfLife: "36 months refrigerated (2–8°C); 28 days at room temperature once opened.",
+    contraindications: "Hypoglycemia, hypersensitivity to insulin glargine.",
+    effects: "Hypoglycemia, lipodystrophy at injection sites, mild weight gain.",
+    precautions: "Rotate injection sites; never administer intravenously or freeze."
+  },
+  {
+    name: "Semaglutide",
+    generic: "Semaglutide",
+    brandNames: "Ozempic, Wegovy, Rybelsus",
+    category: "Antidiabetics & Endocrine",
+    class: "GLP-1 receptor agonist",
+    use: "Type 2 diabetes mellitus, cardiovascular risk reduction, and chronic weight management.",
+    dosage: "SC: 0.25 mg weekly for 4 weeks, then 0.5–2 mg weekly. Oral: 3–14 mg daily.",
+    mechanism: "Mimics GLP-1 to enhance glucose-dependent insulin secretion, suppress glucagon, and slow gastric emptying.",
+    shelfLife: "24–36 months refrigerated (2–8°C); 56 days at room temp after first use (Ozempic).",
+    contraindications: "Personal/family history of medullary thyroid carcinoma or MEN 2.",
+    effects: "Nausea, vomiting, diarrhea, constipation, rare pancreatitis.",
+    precautions: "Gradual dose titration minimizes GI side effects."
+  },
+  {
+    name: "Levothyroxine",
+    generic: "Levothyroxine sodium",
+    brandNames: "Synthroid, Eltroxin, Euthyrox",
+    category: "Antidiabetics & Endocrine",
+    class: "Thyroid hormone replacement (T4)",
+    use: "Hypothyroidism, myxedema, and TSH suppression in thyroid cancer.",
+    dosage: "Adults: 25–150 mcg once daily on an empty stomach, 30–60 minutes before breakfast.",
+    mechanism: "Converted peripherally to active T3, binding nuclear thyroid receptors to regulate metabolism.",
+    shelfLife: "24–36 months protected from light and moisture.",
+    contraindications: "Untreated thyrotoxicosis, acute myocardial infarction, uncorrected adrenal insufficiency.",
+    effects: "Palpitations, weight loss, heat intolerance, insomnia (signs of over-replacement).",
+    precautions: "Separate by 4 hours from calcium, iron, or antacids; monitor TSH every 6–8 weeks."
+  },
+  {
+    name: "Prednisolone",
+    generic: "Prednisolone",
+    brandNames: "Prelone, Deltacortril, Orapred",
+    category: "Antidiabetics & Endocrine",
+    class: "Systemic corticosteroid",
+    use: "Severe asthma exacerbations, autoimmune disorders, allergic reactions, and inflammatory conditions.",
+    dosage: "Adults: 5–60 mg once daily in the morning depending on condition.",
+    mechanism: "Binds intracellular glucocorticoid receptors to suppress pro-inflammatory cytokines and immune mediators.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Systemic fungal infections, live vaccines during high-dose therapy.",
+    effects: "Hyperglycemia, insomnia, fluid retention, gastric irritation, osteoporosis (long-term).",
+    precautions: "Taper gradually if used > 2 weeks to prevent adrenal crisis."
+  },
+  {
+    name: "Dexamethasone",
+    generic: "Dexamethasone",
+    brandNames: "Decadron, Dexona",
+    category: "Antidiabetics & Endocrine",
+    class: "Potent long-acting corticosteroid",
+    use: "Cerebral edema, croup, severe COVID-19 oxygen therapy, chemotherapy-induced nausea, and anaphylaxis adjunct.",
+    dosage: "Adults: 0.5–9 mg daily (up to 16 mg/day in cerebral edema); croup in children: 0.15–0.6 mg/kg.",
+    mechanism: "Potent glucocorticoid with minimal mineralocorticoid activity; inhibits leukocyte infiltration and inflammation.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Systemic fungal infections, hypersensitivity.",
+    effects: "Insomnia, elevated blood glucose, mood changes, GI upset, immunosuppression.",
+    precautions: "Take in the morning with food to minimize insomnia and gastritis."
+  },
 
-{
- name: "Retinol",
- generic: "Vitamin A derivative",
- category: "Cosmeceutical",
- class: "Retinoid",
- use: "Used in skincare for acne and signs of photoaging.",
- effects: "May cause dryness, redness, peeling and irritation.",
- precautions: "Introduce gradually and use sun protection. Avoid during pregnancy unless specifically advised by a clinician."
-},
+  // 55-64: RESPIRATORY & ANTIHISTAMINES
+  {
+    name: "Salbutamol",
+    generic: "Salbutamol (Albuterol)",
+    brandNames: "Ventolin, ProAir, Asthalin",
+    category: "Respiratory & Antihistamines",
+    class: "Short-acting beta-2 agonist (SABA)",
+    use: "Rapid relief of acute bronchospasm in asthma and COPD.",
+    dosage: "Inhaler (100 mcg/puff): 1–2 puffs every 4–6 hours as needed; 4–10 puffs in acute attack via spacer.",
+    mechanism: "Selectively stimulates bronchial beta-2 receptors, increasing cAMP and relaxing airway smooth muscle.",
+    shelfLife: "24–36 months below 30°C; do not puncture canister.",
+    contraindications: "Hypersensitivity to salbutamol.",
+    effects: "Fine hand tremor, tachycardia, palpitations, mild hypokalemia.",
+    precautions: "Increasing SABA use (>2 days/week) signals poor asthma control; add inhaled corticosteroid."
+  },
+  {
+    name: "Budesonide-Formoterol",
+    generic: "Budesonide + Formoterol",
+    brandNames: "Symbicort, Vannair",
+    category: "Respiratory & Antihistamines",
+    class: "Inhaled corticosteroid + LABA combination",
+    use: "Maintenance and reliever therapy (MART) for asthma and COPD.",
+    dosage: "Adults: 1–2 inhalations twice daily (160/4.5 mcg) plus 1 puff as needed for symptoms.",
+    mechanism: "Budesonide reduces airway inflammation while formoterol provides rapid and sustained bronchodilation.",
+    shelfLife: "24 months below 30°C.",
+    contraindications: "Hypersensitivity to budesonide, formoterol, or lactose.",
+    effects: "Oral thrush (candidiasis), hoarseness, throat irritation, tremor.",
+    precautions: "Rinse mouth with water and spit after every inhalation to prevent oral thrush."
+  },
+  {
+    name: "Montelukast",
+    generic: "Montelukast sodium",
+    brandNames: "Singulair, Montair",
+    category: "Respiratory & Antihistamines",
+    class: "Leukotriene receptor antagonist",
+    use: "Chronic asthma prophylaxis, exercise-induced bronchoconstriction, and allergic rhinitis.",
+    dosage: "Adults: 10 mg once daily in the evening. Children 6–14 yrs: 5 mg chewable.",
+    mechanism: "Blocks cysteinyl leukotriene (CysLT1) receptors, reducing bronchoconstriction and airway edema.",
+    shelfLife: "36 months protected from moisture and light.",
+    contraindications: "Hypersensitivity to montelukast.",
+    effects: "Headache, abdominal pain, neuropsychiatric changes (vivid dreams, agitation, mood changes).",
+    precautions: "Not for acute asthma attacks; monitor for mood or behavioral changes."
+  },
+  {
+    name: "Cetirizine",
+    generic: "Cetirizine hydrochloride",
+    brandNames: "Zyrtec, Reactine, Alerid",
+    category: "Respiratory & Antihistamines",
+    class: "Second-generation antihistamine",
+    use: "Allergic rhinitis, hay fever, and chronic idiopathic urticaria.",
+    dosage: "Adults & children ≥6 yrs: 10 mg once daily (or 5 mg twice daily).",
+    mechanism: "Selectively blocks peripheral H1 histamine receptors with minimal blood-brain barrier penetration.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "End-stage renal disease (CrCl < 10 mL/min), hypersensitivity to hydroxyzine.",
+    effects: "Mild drowsiness (in ~10%), dry mouth, fatigue, headache.",
+    precautions: "Reduce dose in moderate renal impairment; avoid alcohol."
+  },
+  {
+    name: "Loratadine",
+    generic: "Loratadine",
+    brandNames: "Claritin, Clarityn",
+    category: "Respiratory & Antihistamines",
+    class: "Non-sedating second-generation antihistamine",
+    use: "Seasonal allergies, sneezing, watery eyes, and hives.",
+    dosage: "Adults & children ≥6 yrs: 10 mg once daily.",
+    mechanism: "Long-acting selective peripheral H1 receptor antagonist.",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "Hypersensitivity to loratadine.",
+    effects: "Headache, dry mouth, rare fatigue.",
+    precautions: "Minimal sedation; caution in severe hepatic impairment."
+  },
+  {
+    name: "Fexofenadine",
+    generic: "Fexofenadine hydrochloride",
+    brandNames: "Allegra, Telfast",
+    category: "Respiratory & Antihistamines",
+    class: "Non-sedating antihistamine",
+    use: "Allergic rhinitis and chronic urticaria.",
+    dosage: "Adults: 120 mg or 180 mg once daily with water.",
+    mechanism: "Active metabolite of terfenadine; blocks peripheral H1 receptors without crossing the blood-brain barrier.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Hypersensitivity to fexofenadine.",
+    effects: "Headache, mild nausea, dizziness.",
+    precautions: "Do not take with orange, apple, or grapefruit juice (reduces absorption)."
+  },
+  {
+    name: "Chlorpheniramine",
+    generic: "Chlorpheniramine maleate",
+    brandNames: "Piriton, Chlor-Trimeton",
+    category: "Respiratory & Antihistamines",
+    class: "First-generation antihistamine",
+    use: "Acute allergic reactions, urticaria, itching, and insect bites.",
+    dosage: "Adults: 4 mg every 4–6 hours (max 24 mg/day).",
+    mechanism: "Blocks central and peripheral H1 receptors and exerts anticholinergic activity.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Narrow-angle glaucoma, severe prostatic hypertrophy, concurrent MAOIs.",
+    effects: "Marked drowsiness, dry mouth, blurred vision, urinary retention.",
+    precautions: "Do not drive or operate machinery after taking."
+  },
+  {
+    name: "Fluticasone Propionate",
+    generic: "Fluticasone propionate",
+    brandNames: "Flonase, Flixotide, Avamys (furoate)",
+    category: "Respiratory & Antihistamines",
+    class: "Inhaled / Intranasal corticosteroid",
+    use: "Allergic rhinitis (nasal spray) and persistent asthma maintenance (inhaler).",
+    dosage: "Nasal spray: 2 sprays (100 mcg) per nostril once daily. Inhaler: 100–500 mcg twice daily.",
+    mechanism: "Inhibits multiple inflammatory cell types (mast cells, eosinophils) and cytokine mediators.",
+    shelfLife: "24–36 months below 30°C.",
+    contraindications: "Status asthmaticus (for inhaler), untreated nasal mucosal infection.",
+    effects: "Epistaxis (nosebleeds), nasal dryness, oral candidiasis (inhaler).",
+    precautions: "Aim nasal spray slightly outward away from the nasal septum."
+  },
+  {
+    name: "Ipratropium Bromide",
+    generic: "Ipratropium bromide",
+    brandNames: "Atrovent",
+    category: "Respiratory & Antihistamines",
+    class: "Short-acting muscarinic antagonist (SAMA)",
+    use: "COPD bronchospasm, acute severe asthma (with salbutamol), and rhinorrhea.",
+    dosage: "Inhaler: 2 puffs (40 mcg) 3–4 times daily. Nebulizer: 500 mcg every 6 hours.",
+    mechanism: "Antagonizes acetylcholine at bronchial M3 muscarinic receptors, preventing vagally mediated bronchoconstriction.",
+    shelfLife: "24–36 months below 25°C.",
+    contraindications: "Hypersensitivity to atropine or ipratropium.",
+    effects: "Dry mouth, cough, bitter taste, urinary retention (rare).",
+    precautions: "Avoid nebulizer mist entering eyes (risk of acute angle-closure glaucoma)."
+  },
+  {
+    name: "Dextromethorphan",
+    generic: "Dextromethorphan hydrobromide",
+    brandNames: "Robitussin DM, Delsym",
+    category: "Respiratory & Antihistamines",
+    class: "Central cough suppressant (Antitussive)",
+    use: "Temporary relief of non-productive (dry) cough.",
+    dosage: "Adults: 10–20 mg every 4 hours or 30 mg every 6–8 hours (max 120 mg/day).",
+    mechanism: "Acts on the medullary cough center in the brain and modulates NMDA/sigma-1 receptors.",
+    shelfLife: "24–36 months at room temperature.",
+    contraindications: "Concurrent MAOI use (within 14 days), chronic productive cough, children < 4 years.",
+    effects: "Drowsiness, dizziness, nausea; hallucinations in high-dose misuse.",
+    precautions: "Avoid combining with SSRIs due to serotonin syndrome risk."
+  },
 
-{
- name: "Niacinamide",
- generic: "Vitamin B3",
- category: "Cosmeceutical",
- class: "Skin-conditioning ingredient",
- use: "May support the skin barrier and improve the appearance of uneven skin tone.",
- effects: "Usually well tolerated, but irritation may occur.",
- precautions: "Patch test new products and discontinue if irritation develops."
-},
+  // 65-74: GASTROINTESTINAL
+  {
+    name: "Omeprazole",
+    generic: "Omeprazole",
+    brandNames: "Losec, Prilosec, Omez",
+    category: "Gastrointestinal",
+    class: "Proton pump inhibitor (PPI)",
+    use: "GERD, peptic ulcer disease, Zollinger-Ellison syndrome, and H. pylori eradication.",
+    dosage: "Adults: 20–40 mg once daily, 30–60 minutes before breakfast.",
+    mechanism: "Irreversibly inhibits the H+/K+ ATPase proton pump in gastric parietal cells.",
+    shelfLife: "24–36 months in moisture-resistant packaging.",
+    contraindications: "Hypersensitivity to benzimidazoles, concurrent rilpivirine.",
+    effects: "Headache, diarrhea, abdominal pain; long-term: hypomagnesemia, B12 deficiency, C. diff risk.",
+    precautions: "Swallow capsules whole; do not crush enteric-coated granules."
+  },
+  {
+    name: "Pantoprazole",
+    generic: "Pantoprazole sodium",
+    brandNames: "Protonix, Pantoloc, Controloc",
+    category: "Gastrointestinal",
+    class: "Proton pump inhibitor (PPI)",
+    use: "Erosive esophagitis, GERD, and stress ulcer prophylaxis.",
+    dosage: "Adults: 40 mg once daily before breakfast.",
+    mechanism: "Inhibits gastric parietal cell H+/K+ ATPase enzyme, suppressing basal and stimulated acid secretion.",
+    shelfLife: "36 months at 20–25°C.",
+    contraindications: "Hypersensitivity to pantoprazole.",
+    effects: "Headache, diarrhea, flatulence, rare hypomagnesemia.",
+    precautions: "Lower CYP2C19 interaction potential compared to omeprazole (preferred with clopidogrel)."
+  },
+  {
+    name: "Famotidine",
+    generic: "Famotidine",
+    brandNames: "Pepcid, Famocid",
+    category: "Gastrointestinal",
+    class: "H2 receptor antagonist",
+    use: "Heartburn, acid indigestion, GERD, and duodenal ulcers.",
+    dosage: "Adults: 20 mg once or twice daily (up to 40 mg at bedtime).",
+    mechanism: "Competitively blocks histamine H2 receptors on gastric parietal cells, reducing acid volume.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Hypersensitivity to H2 blockers.",
+    effects: "Headache, constipation, dizziness, diarrhea.",
+    precautions: "Adjust dose if CrCl < 50 mL/min."
+  },
+  {
+    name: "Ondansetron",
+    generic: "Ondansetron hydrochloride",
+    brandNames: "Zofran, Emeset",
+    category: "Gastrointestinal",
+    class: "5-HT3 receptor antagonist (Antiemetic)",
+    use: "Prevention and treatment of nausea and vomiting (chemotherapy, postoperative, gastroenteritis).",
+    dosage: "Adults: 4–8 mg orally or IV every 8 hours.",
+    mechanism: "Selectively blocks serotonin 5-HT3 receptors in the chemoreceptor trigger zone and GI tract.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "Congenital long QT syndrome, concurrent apomorphine.",
+    effects: "Headache, constipation, QT prolongation, flushing.",
+    precautions: "Monitor ECG in patients with electrolyte abnormalities or heart disease."
+  },
+  {
+    name: "Loperamide",
+    generic: "Loperamide hydrochloride",
+    brandNames: "Imodium",
+    category: "Gastrointestinal",
+    class: "Peripheral opioid antidiarrheal",
+    use: "Symptomatic control of acute and chronic non-infectious diarrhea.",
+    dosage: "Adults: 4 mg initially, then 2 mg after each loose stool (max 16 mg/day).",
+    mechanism: "Binds mu-opioid receptors in the gut wall, slowing intestinal peristalsis and increasing transit time.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Acute dysentery (bloody stools/high fever), C. difficile colitis, children < 2 years.",
+    effects: "Constipation, abdominal cramps, dizziness; arrhythmias in massive overdose.",
+    precautions: "Stop if no improvement in 48 hours or if fever develops."
+  },
+  {
+    name: "Oral Rehydration Salts",
+    generic: "Sodium chloride + Potassium chloride + Sodium citrate + Glucose",
+    brandNames: "ORS, Pedialyte, Dioralyte",
+    category: "Gastrointestinal",
+    class: "Electrolyte & fluid replacement",
+    use: "Prevention and treatment of dehydration due to acute diarrhea or vomiting.",
+    dosage: "Dissolve 1 sachet in 1 L (or per pack instructions) clean water; sip frequently after each loose stool.",
+    mechanism: "Uses sodium-glucose cotransport (SGLT1) in the small intestine to drive rapid water and electrolyte absorption.",
+    shelfLife: "36 months (dry sachet); discard mixed solution after 24 hours.",
+    contraindications: "Intestinal obstruction, intractable vomiting, severe shock requiring IV fluids.",
+    effects: "Mild vomiting if drunk too rapidly.",
+    precautions: "Use exact water volume specified on packet; never boil solution after mixing."
+  },
+  {
+    name: "Lactulose",
+    generic: "Lactulose",
+    brandNames: "Duphalac, Enulose",
+    category: "Gastrointestinal",
+    class: "Osmotic laxative",
+    use: "Chronic constipation and hepatic encephalopathy.",
+    dosage: "Constipation: 15–30 mL daily. Hepatic encephalopathy: 30–45 mL 3–4 times daily.",
+    mechanism: "Fermented by colonic bacteria into organic acids, drawing water into the bowel and trapping ammonia.",
+    shelfLife: "36 months below 25°C; do not freeze.",
+    contraindications: "Galactosemia, bowel obstruction.",
+    effects: "Bloating, flatulence, abdominal cramps, diarrhea (if dose too high).",
+    precautions: "Encourage adequate fluid intake."
+  },
+  {
+    name: "Hyoscine Butylbromide",
+    generic: "Hyoscine butylbromide",
+    brandNames: "Buscopan",
+    category: "Gastrointestinal",
+    class: "Antispasmodic / Anticholinergic",
+    use: "Abdominal cramps, irritable bowel syndrome (IBS), renal and biliary colic.",
+    dosage: "Adults: 10–20 mg 3–4 times daily.",
+    mechanism: "Blocks muscarinic receptors in gastrointestinal smooth muscle, relieving painful spasms.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Myasthenia gravis, megacolon, narrow-angle glaucoma, mechanical bowel obstruction.",
+    effects: "Dry mouth, tachycardia, blurred vision, constipation.",
+    precautions: "Seek medical care if severe abdominal pain worsens or is accompanied by fever."
+  },
+  {
+    name: "Metoclopramide",
+    generic: "Metoclopramide hydrochloride",
+    brandNames: "Maxolon, Reglan",
+    category: "Gastrointestinal",
+    class: "Prokinetic / Dopamine D2 antagonist",
+    use: "Nausea, vomiting, gastroparesis, and migraine-associated nausea.",
+    dosage: "Adults: 10 mg up to three times daily (max 5 days continuous use).",
+    mechanism: "Antagonizes central D2 receptors in the CTZ and enhances acetylcholine release in the upper GI tract.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "GI obstruction or perforation, pheochromocytoma, epilepsy, Parkinson's disease.",
+    effects: "Drowsiness, restlessness, extrapyramidal symptoms (dystonia), tardive dyskinesia.",
+    precautions: "Avoid prolonged use (>12 weeks) and limit use in children/young adults due to dystonia risk."
+  },
+  {
+    name: "Domperidone",
+    generic: "Domperidone",
+    brandNames: "Motilium",
+    category: "Gastrointestinal",
+    class: "Peripheral dopamine D2 antagonist",
+    use: "Short-term relief of nausea, vomiting, and bloating.",
+    dosage: "Adults: 10 mg up to three times daily before meals (max 30 mg/day for ≤7 days).",
+    mechanism: "Blocks peripheral D2 receptors at the chemoreceptor trigger zone without crossing the blood-brain barrier.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "Prolactinoma, moderate/severe hepatic impairment, QT prolongation, GI hemorrhage.",
+    effects: "Dry mouth, galactorrhea, rare cardiac arrhythmias.",
+    precautions: "Use lowest effective dose for shortest duration; avoid in patients >60 years at high doses."
+  },
 
-{
- name: "Vitamin C",
- generic: "Ascorbic acid",
- category: "Cosmeceutical",
- class: "Antioxidant",
- use: "Helps protect against oxidative stress and improve the appearance of uneven skin tone.",
- effects: "May cause irritation or stinging in some individuals.",
- precautions: "Choose suitable formulations and discontinue if persistent irritation occurs."
-},
+  // 75-84: CNS & PSYCHIATRY
+  {
+    name: "Sertraline",
+    generic: "Sertraline hydrochloride",
+    brandNames: "Zoloft, Lustral",
+    category: "CNS & Psychiatry",
+    class: "Selective serotonin reuptake inhibitor (SSRI)",
+    use: "Major depressive disorder, panic disorder, OCD, PTSD, and social anxiety disorder.",
+    dosage: "Adults: Start 25–50 mg once daily; maintenance 50–200 mg/day.",
+    mechanism: "Selectively inhibits presynaptic serotonin (5-HT) reuptake, increasing synaptic serotonin.",
+    shelfLife: "36 months at 20–25°C.",
+    contraindications: "Concurrent MAOIs (within 14 days), concurrent pimozide.",
+    effects: "Nausea, insomnia or somnolence, sexual dysfunction, dry mouth.",
+    precautions: "Full therapeutic effect takes 4–6 weeks; taper gradually when stopping."
+  },
+  {
+    name: "Fluoxetine",
+    generic: "Fluoxetine hydrochloride",
+    brandNames: "Prozac, Sarafem",
+    category: "CNS & Psychiatry",
+    class: "Selective serotonin reuptake inhibitor (SSRI)",
+    use: "Depression, OCD, bulimia nervosa, and panic disorder.",
+    dosage: "Adults: 20 mg once daily in the morning (range 20–60 mg/day).",
+    mechanism: "Inhibits neuronal serotonin reuptake with a long active metabolite half-life (norfluoxetine).",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Concurrent MAOIs or thioridazine.",
+    effects: "Insomnia, anxiety initially, nausea, sexual dysfunction, weight changes.",
+    precautions: "Monitor for suicidal ideation in young adults during early weeks."
+  },
+  {
+    name: "Escitalopram",
+    generic: "Escitalopram oxalate",
+    brandNames: "Lexapro, Cipralex",
+    category: "CNS & Psychiatry",
+    class: "Selective serotonin reuptake inhibitor (SSRI)",
+    use: "Generalized anxiety disorder and major depressive disorder.",
+    dosage: "Adults: 10–20 mg once daily.",
+    mechanism: "S-enantiomer of citalopram; selectively blocks the serotonin transporter (SERT).",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "Known QT prolongation, concurrent MAOIs or pimozide.",
+    effects: "Nausea, fatigue, sweating, sexual dysfunction, dose-dependent QT prolongation.",
+    precautions: "Maximum 10 mg/day in elderly patients."
+  },
+  {
+    name: "Amitriptyline",
+    generic: "Amitriptyline hydrochloride",
+    brandNames: "Elavil, Tryptanol",
+    category: "CNS & Psychiatry",
+    class: "Tricyclic antidepressant (TCA)",
+    use: "Neuropathic pain, migraine prophylaxis, fibromyalgia, and depression.",
+    dosage: "Neuropathic pain/migraine: 10–50 mg at bedtime. Depression: 50–150 mg/day.",
+    mechanism: "Inhibits serotonin and norepinephrine reuptake and blocks cholinergic, histaminergic, and alpha-1 receptors.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Recent MI, arrhythmias, heart block, concurrent MAOIs, severe liver disease.",
+    effects: "Dry mouth, sedation, constipation, blurred vision, weight gain, orthostatic hypotension.",
+    precautions: "Take at night; cardiotoxic in overdose."
+  },
+  {
+    name: "Diazepam",
+    generic: "Diazepam",
+    brandNames: "Valium, Stesolid",
+    category: "CNS & Psychiatry",
+    class: "Long-acting benzodiazepine",
+    use: "Status epilepticus, severe acute anxiety, muscle spasms, and alcohol withdrawal.",
+    dosage: "Anxiety: 2–10 mg 2–4 times daily. Status epilepticus: 10 mg IV/rectal.",
+    mechanism: "Binds GABA-A receptors, increasing chloride channel opening frequency and enhancing inhibitory tone.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Severe respiratory insufficiency, sleep apnea, myasthenia gravis, severe hepatic impairment.",
+    effects: "Sedation, ataxia, memory impairment, dependence, respiratory depression.",
+    precautions: "Limit oral use to 2–4 weeks; avoid alcohol and opioids."
+  },
+  {
+    name: "Alprazolam",
+    generic: "Alprazolam",
+    brandNames: "Xanax",
+    category: "CNS & Psychiatry",
+    class: "Short/intermediate-acting benzodiazepine",
+    use: "Panic disorder and short-term management of severe anxiety.",
+    dosage: "Adults: 0.25–0.5 mg three times daily (short-term).",
+    mechanism: "Enhances GABA-A receptor-mediated neuronal inhibition in the CNS.",
+    shelfLife: "36 months at 20–25°C.",
+    contraindications: "Acute narrow-angle glaucoma, concurrent strong CYP3A4 inhibitors (itraconazole), myasthenia gravis.",
+    effects: "Drowsiness, lightheadedness, high dependence potential, rebound anxiety.",
+    precautions: "Taper slowly under medical supervision to prevent withdrawal seizures."
+  },
+  {
+    name: "Carbamazepine",
+    generic: "Carbamazepine",
+    brandNames: "Tegretol",
+    category: "CNS & Psychiatry",
+    class: "Anticonvulsant / Mood stabilizer",
+    use: "Focal and generalized tonic-clonic seizures, trigeminal neuralgia, and bipolar disorder.",
+    dosage: "Adults: Start 100–200 mg once or twice daily; maintenance 400–1,200 mg/day.",
+    mechanism: "Blocks voltage-gated sodium channels in neuronal membranes, stabilizing hyperexcited nerves.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "AV block, history of bone marrow depression, concurrent MAOIs, HLA-B*1502 positive (SJS risk).",
+    effects: "Dizziness, diplopia, hyponatremia, rash, rare Stevens-Johnson syndrome or aplastic anemia.",
+    precautions: "Potent CYP450 inducer; decreases effectiveness of oral contraceptives and warfarin."
+  },
+  {
+    name: "Sodium Valproate",
+    generic: "Valproic acid / Sodium valproate",
+    brandNames: "Epilim, Depakote",
+    category: "CNS & Psychiatry",
+    class: "Broad-spectrum antiepileptic / Mood stabilizer",
+    use: "Generalized and focal epilepsy, bipolar mania, and migraine prophylaxis.",
+    dosage: "Adults: Start 500–600 mg/day in divided doses; maintenance 1,000–2,000 mg/day.",
+    mechanism: "Increases brain GABA levels and blocks voltage-gated sodium and T-type calcium channels.",
+    shelfLife: "36 months in moisture-tight containers.",
+    contraindications: "Pregnancy (high teratogenicity), active liver disease, urea cycle disorders.",
+    effects: "Weight gain, tremor, hair thinning, hepatotoxicity, pancreatitis, neural tube defects in pregnancy.",
+    precautions: "Strictly avoid in women of childbearing potential unless pregnancy prevention program is followed."
+  },
+  {
+    name: "Gabapentin",
+    generic: "Gabapentin",
+    brandNames: "Neurontin",
+    category: "CNS & Psychiatry",
+    class: "Gabapentinoid",
+    use: "Neuropathic pain (postherpetic neuralgia, diabetic neuropathy) and adjunct for focal seizures.",
+    dosage: "Adults: Start 300 mg Day 1, titrate to 300–600 mg three times daily.",
+    mechanism: "Binds the alpha-2-delta subunit of presynaptic voltage-gated calcium channels, reducing excitatory neurotransmitter release.",
+    shelfLife: "36 months at room temperature.",
+    contraindications: "Hypersensitivity to gabapentin.",
+    effects: "Somnolence, dizziness, peripheral edema, ataxia.",
+    precautions: "Adjust dose in renal impairment; taper over at least 1 week."
+  },
+  {
+    name: "Sumatriptan",
+    generic: "Sumatriptan succinate",
+    brandNames: "Imitrex, Imigran",
+    category: "CNS & Psychiatry",
+    class: "5-HT1B/1D agonist (Triptan)",
+    use: "Acute treatment of migraine attacks and cluster headaches.",
+    dosage: "Oral: 50–100 mg at migraine onset; may repeat after 2 hours (max 200 mg/day).",
+    mechanism: "Selectively activates 5-HT1B/1D receptors on intracranial blood vessels, causing vasoconstriction and inhibiting trigeminal pain.",
+    shelfLife: "36 months below 30°C.",
+    contraindications: "Coronary artery disease, uncontrolled hypertension, history of stroke/TIA, hemiplegic migraine.",
+    effects: "Chest/jaw tightness, flushing, tingling, dizziness.",
+    precautions: "Not for migraine prophylaxis; limit to <10 days/month to prevent medication-overuse headache."
+  },
 
-{
- name: "Hyaluronic Acid",
- generic: "Hyaluronan",
- category: "Cosmeceutical",
- class: "Humectant",
- use: "Helps attract and retain moisture in the skin.",
- effects: "Generally well tolerated, with occasional irritation.",
- precautions: "Use according to product instructions."
-},
+  // 85-95: DERMATOLOGICALS & COSMECEUTICALS
+  {
+    name: "Retinol",
+    generic: "Vitamin A derivative (Retinol)",
+    brandNames: "The Ordinary Retinol, CeraVe Resurfacing, RoC Retinol",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Cosmeceutical Retinoid",
+    use: "Photoaging, fine lines, uneven skin texture, and mild acne.",
+    dosage: "Topical 0.1%–1%: apply pea-sized amount to dry face 2–3 nights/week, increasing as tolerated.",
+    mechanism: "Converted in keratinocytes to retinoic acid, binding nuclear RAR receptors to accelerate cell turnover and collagen synthesis.",
+    shelfLife: "12–24 months unopened; 6–12 months after opening in opaque airless packaging.",
+    contraindications: "Pregnancy, breastfeeding (precautionary), eczema flares, compromised skin barrier.",
+    effects: "Dryness, erythema, peeling (retinization), increased sun sensitivity.",
+    precautions: "Always pair with broad-spectrum SPF 30+ daily; avoid layering with strong AHAs/BHAs initially."
+  },
+  {
+    name: "Tretinoin",
+    generic: "All-trans retinoic acid",
+    brandNames: "Retin-A, Stieva-A, Renova",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Prescription topical retinoid",
+    use: "Acne vulgaris, comedones, and photoaged skin.",
+    dosage: "Topical 0.025%–0.1% cream/gel: apply a pea-sized amount once nightly.",
+    mechanism: "Directly activates retinoic acid receptors (RAR), normalizing follicular keratinization and boosting dermal collagen.",
+    shelfLife: "24–36 months below 25°C.",
+    contraindications: "Pregnancy, acute eczema, sunburned skin.",
+    effects: "Peeling, irritation, stinging, initial acne purging, photosensitivity.",
+    precautions: "Apply to completely dry skin 20 minutes after cleansing; use daily sunscreen."
+  },
+  {
+    name: "Niacinamide",
+    generic: "Vitamin B3 (Nicotinamide)",
+    brandNames: "The Ordinary Niacinamide 10%, Paula's Choice Niacinamide",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Barrier-supporting cosmeceutical",
+    use: "Sebum regulation, barrier repair, hyperpigmentation, and redness reduction.",
+    dosage: "Topical 2%–5% (up to 10%) serum/lotion applied once or twice daily.",
+    mechanism: "Precursor to NAD+/NADP+; stimulates ceramide synthesis, reduces sebum production, and inhibits melanosome transfer.",
+    shelfLife: "24–36 months unopened; 12 months after opening.",
+    contraindications: "Known hypersensitivity to niacinamide.",
+    effects: "Generally well tolerated; occasional mild flushing or stinging at >10% concentrations.",
+    precautions: "5% is clinically optimal for most skin types; patch test high-strength serums."
+  },
+  {
+    name: "Vitamin C (L-Ascorbic Acid)",
+    generic: "Ascorbic acid",
+    brandNames: "SkinCeuticals C E Ferulic, La Roche-Posay Vitamin C10",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Topical antioxidant",
+    use: "Photoprotection, brightening hyperpigmentation, and collagen stimulation.",
+    dosage: "Topical 10%–20% serum applied every morning before sunscreen.",
+    mechanism: "Neutralizes reactive oxygen species (ROS), inhibits tyrosinase, and acts as a cofactor for prolyl hydroxylase in collagen.",
+    shelfLife: "12–24 months unopened; 3–6 months after opening (discard if turned dark brown).",
+    contraindications: "Open wounds or severe dermatitis.",
+    effects: "Mild tingling, stinging on sensitive skin, temporary yellow staining.",
+    precautions: "Store in dark, cool place away from air and light to prevent oxidation."
+  },
+  {
+    name: "Hyaluronic Acid",
+    generic: "Sodium hyaluronate / Hyaluronan",
+    brandNames: "Neutrogena Hydro Boost, Vichy Mineral 89",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Cosmeceutical humectant",
+    use: "Intense skin hydration, plumping fine dehydration lines, and post-procedure soothing.",
+    dosage: "Topical 0.5%–2% serum applied to damp skin morning and night, sealed with moisturizer.",
+    mechanism: "Glycosaminoglycan that binds up to 1,000 times its weight in water within the stratum corneum.",
+    shelfLife: "24–36 months; 12 months after opening.",
+    contraindications: "Known allergy to formulation excipients.",
+    effects: "Very rare irritation; low-molecular-weight forms may cause mild redness in ultra-sensitive skin.",
+    precautions: "Always apply to damp skin and follow with an occlusive moisturizer in dry climates."
+  },
+  {
+    name: "Salicylic Acid",
+    generic: "Salicylic acid (BHA)",
+    brandNames: "Paula's Choice 2% BHA, CeraVe SA Cleanser",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Beta hydroxy acid (Keratolytic)",
+    use: "Acne, blackheads, whiteheads, seborrheic dermatitis, and keratosis pilaris.",
+    dosage: "Topical 0.5%–2% cleanser or leave-on exfoliant once daily or every other day.",
+    mechanism: "Lipophilic acid that penetrates oil-filled pores, dissolves desmosomal bonds, and exfoliates corneocytes.",
+    shelfLife: "24–36 months below 25°C.",
+    contraindications: "Salicylate/aspirin allergy, broken skin, extensive use in pregnancy or infants.",
+    effects: "Dryness, peeling, stinging, mild redness.",
+    precautions: "Avoid over-exfoliation; wear sunscreen during the day."
+  },
+  {
+    name: "Azelaic Acid",
+    generic: "Azelaic acid",
+    brandNames: "Finacea, Skinoren, Azelex",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Dicarboxylic acid",
+    use: "Rosacea, mild-to-moderate acne, and post-inflammatory hyperpigmentation (melasma).",
+    dosage: "Topical 10%–20% cream/gel applied once or twice daily.",
+    mechanism: "Inhibits Cutibacterium acnes, reduces keratinocyte hyperproliferation, and suppresses abnormal melanocytes via tyrosinase inhibition.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Hypersensitivity to azelaic acid or propylene glycol.",
+    effects: "Transient itching, tingling, mild dryness.",
+    precautions: "Safe option during pregnancy when clinically indicated; introduce gradually."
+  },
+  {
+    name: "Benzoyl Peroxide",
+    generic: "Benzoyl peroxide",
+    brandNames: "PanOxyl, Benzac, Acnecide",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Topical antimicrobial / Keratolytic",
+    use: "Inflammatory and comedonal acne vulgaris.",
+    dosage: "Topical 2.5%–5% wash or gel once or twice daily.",
+    mechanism: "Releases free-radical oxygen species that kill Cutibacterium acnes without inducing bacterial resistance.",
+    shelfLife: "24 months below 25°C.",
+    contraindications: "Hypersensitivity to benzoyl peroxide.",
+    effects: "Dryness, peeling, irritation, bleaches colored fabrics and hair.",
+    precautions: "Use white towels/pillowcases; 2.5% is as effective as 10% with less irritation."
+  },
+  {
+    name: "Hydrocortisone Cream",
+    generic: "Hydrocortisone 1%",
+    brandNames: "Cortizone-10, Dermacort, Hydrocortisyl",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Mild topical corticosteroid",
+    use: "Mild eczema, contact dermatitis, insect bites, and localized pruritus.",
+    dosage: "Apply thin film to affected area 1–2 times daily for up to 7 days.",
+    mechanism: "Suppresses local phospholipase A2 and inflammatory cytokine release in the epidermis.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Untreated fungal, bacterial, or viral skin infections (e.g., ringworm, herpes), rosacea.",
+    effects: "Mild stinging; skin thinning (atrophy) with prolonged facial or occluded use.",
+    precautions: "Do not use on face or groin for extended periods without medical supervision."
+  },
+  {
+    name: "Adapalene",
+    generic: "Adapalene 0.1% / 0.3%",
+    brandNames: "Differin, Adaferin",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Third-generation topical retinoid",
+    use: "Acne vulgaris (comedonal and inflammatory).",
+    dosage: "Apply a thin pea-sized layer once daily at bedtime after cleansing.",
+    mechanism: "Selectively binds RAR-beta and RAR-gamma receptors to regulate cell differentiation and reduce microcomedones.",
+    shelfLife: "36 months below 25°C.",
+    contraindications: "Pregnancy, sunburn, eczema on application site.",
+    effects: "Dryness, scaling, mild burning during first 2–4 weeks.",
+    precautions: "More photostable than tretinoin; still requires daily broad-spectrum sunscreen."
+  },
+  {
+    name: "Glycolic Acid",
+    generic: "Glycolic acid (AHA)",
+    brandNames: "The Ordinary Glycolic Acid 7%, Pixi Glow Tonic",
+    category: "Dermatologicals & Cosmeceuticals",
+    class: "Alpha hydroxy acid (Chemical exfoliant)",
+    use: "Dull skin, hyperpigmentation, rough texture, and keratosis pilaris.",
+    dosage: "Topical 5%–10% toner/serum applied 2–3 evenings per week.",
+    mechanism: "Smallest AHA; penetrates upper epidermis to weaken corneocyte cohesion and stimulate dermal glycosaminoglycans.",
+    shelfLife: "24–36 months; 12 months after opening.",
+    contraindications: "Broken skin, active rosacea flares, recent chemical peels.",
+    effects: "Tingling, erythema, increased UV sensitivity.",
+    precautions: "Mandatory daily SPF 30+ for at least 1 week after use."
+  },
 
-{
- name: "Salicylic Acid",
- generic: "Salicylic acid",
- category: "Cosmeceutical",
- class: "Beta hydroxy acid",
- use: "Helps exfoliate skin and unclog pores.",
- effects: "May cause dryness, irritation and peeling.",
- precautions: "Avoid excessive use and follow product concentration instructions."
-},
-
-{
- name: "Azelaic Acid",
- generic: "Azelaic acid",
- category: "Cosmeceutical",
- class: "Dicarboxylic acid",
- use: "Used in skincare for acne and uneven skin tone.",
- effects: "Possible stinging, dryness and redness.",
- precautions: "Introduce gradually and follow product directions."
-}
-
+  // 96-100: VITAMINS & SUPPLEMENTS
+  {
+    name: "Vitamin D3",
+    generic: "Cholecalciferol",
+    brandNames: "D3-50, Fultium-D3, Nature Made D3",
+    category: "Vitamins & Supplements",
+    class: "Fat-soluble vitamin",
+    use: "Vitamin D deficiency, osteoporosis adjunct, rickets, and immune/bone health.",
+    dosage: "Maintenance: 800–2,000 IU daily. Deficiency loading: 50,000 IU weekly for 6–8 weeks.",
+    mechanism: "Hydroxylated in liver and kidneys to calcitriol, enhancing intestinal calcium and phosphate absorption.",
+    shelfLife: "24–36 months below 25°C.",
+    contraindications: "Hypercalcemia, hypervitaminosis D, metastatic calcification.",
+    effects: "Rare at normal doses; toxicity causes nausea, polyuria, kidney stones, hypercalcemia.",
+    precautions: "Take with a meal containing fat for optimal absorption."
+  },
+  {
+    name: "Ferrous Sulfate",
+    generic: "Ferrous sulfate",
+    brandNames: "Feosol, Ferrogradumet, Slow-Fe",
+    category: "Vitamins & Supplements",
+    class: "Oral iron supplement",
+    use: "Treatment and prevention of iron-deficiency anemia.",
+    dosage: "Adults: 200 mg (65 mg elemental iron) once or twice daily, preferably on an empty stomach.",
+    mechanism: "Replenishes body iron stores required for hemoglobin synthesis and oxygen transport.",
+    shelfLife: "36 months in tightly closed containers.",
+    contraindications: "Hemochromatosis, hemosiderosis, hemolytic anemia without iron deficiency.",
+    effects: "Dark/black stools, constipation, nausea, epigastric discomfort.",
+    precautions: "Vitamin C enhances absorption; separate by 2 hours from tea, coffee, calcium, and antacids."
+  },
+  {
+    name: "Folic Acid",
+    generic: "Folic acid (Vitamin B9)",
+    brandNames: "Folacin, Folvite",
+    category: "Vitamins & Supplements",
+    class: "Water-soluble B vitamin",
+    use: "Megaloblastic anemia, neural tube defect prevention in pregnancy, and methotrexate rescue.",
+    dosage: "Pregnancy prophylaxis: 400 mcg daily (5 mg in high-risk). Anemia: 5 mg daily.",
+    mechanism: "Reduced to tetrahydrofolate, acting as a vital coenzyme in purine, pyrimidine, and DNA synthesis.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Untreated vitamin B12 deficiency (can mask pernicious anemia neuropathy).",
+    effects: "Rarely mild GI upset or allergic reaction.",
+    precautions: "Always rule out B12 deficiency before treating megaloblastic anemia with folate alone."
+  },
+  {
+    name: "Zinc Sulfate",
+    generic: "Zinc sulfate",
+    brandNames: "Zincolak, Zincovit",
+    category: "Vitamins & Supplements",
+    class: "Essential trace mineral",
+    use: "Pediatric acute diarrhea adjunct (WHO protocol), zinc deficiency, and wound healing support.",
+    dosage: "Children >6 months (diarrhea): 20 mg daily for 10–14 days. Adults: 15–30 mg elemental zinc daily.",
+    mechanism: "Cofactor for >300 enzymes; restores intestinal mucosal integrity and supports immune function.",
+    shelfLife: "36 months in dry storage.",
+    contraindications: "Copper deficiency (prolonged high-dose zinc).",
+    effects: "Nausea, metallic taste, gastric irritation on empty stomach.",
+    precautions: "High chronic doses (>40 mg/day) can deplete copper."
+  },
+  {
+    name: "Cyanocobalamin (Vitamin B12)",
+    generic: "Cyanocobalamin / Methylcobalamin",
+    brandNames: "Neurobion (combo), B12-1000, Cytamen",
+    category: "Vitamins & Supplements",
+    class: "Water-soluble B vitamin",
+    use: "Pernicious anemia, B12 deficiency from vegan diet or long-term metformin/PPI use, and peripheral neuropathy.",
+    dosage: "Oral: 1,000 mcg daily. IM injection: 1,000 mcg weekly or monthly depending on protocol.",
+    mechanism: "Essential cofactor for methionine synthase and methylmalonyl-CoA mutase in myelin and RBC synthesis.",
+    shelfLife: "36 months protected from light.",
+    contraindications: "Cobalt or cobalamin hypersensitivity, Leber's optic neuropathy.",
+    effects: "Mild diarrhea, injection site soreness, rare acneiform eruption.",
+    precautions: "Monitor serum potassium when starting severe megaloblastic anemia treatment."
+  }
 ];
 
-// DISPLAY DATABASE
+// DISPLAY DATABASE CARDS
 function displayDatabase(items) {
+  const results = document.getElementById("results");
+  const countLabel = document.getElementById("resultsCount");
+  results.innerHTML = "";
 
-const results = document.getElementById("results");
+  countLabel.textContent = "Showing " + items.length + " of " + database.length + " entries";
 
-results.innerHTML = "";
+  if (items.length === 0) {
+    results.innerHTML =
+      '<div class="no-results">No matching drugs or ingredients found. Try another keyword or select a different medicine category.</div>';
+    return;
+  }
 
-if(items.length === 0) {
-  results.innerHTML =
-  '<div class="no-results">No matching information found. Try another search.</div>';
-  return;
+  items.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    const topWrap = document.createElement("div");
+
+    const badges = document.createElement("div");
+    badges.className = "card-badges";
+
+    const catTag = document.createElement("span");
+    catTag.className = "tag";
+    catTag.textContent = item.category;
+
+    const classTag = document.createElement("span");
+    classTag.className = "tag sub";
+    classTag.textContent = item.class;
+
+    badges.append(catTag, classTag);
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.name;
+
+    const genericP = document.createElement("p");
+    genericP.innerHTML = "<strong>Generic:</strong> " + escapeHtml(item.generic);
+
+    const brandP = document.createElement("p");
+    brandP.innerHTML = "<strong>Brand Names:</strong> " + escapeHtml(item.brandNames);
+
+    const dosageP = document.createElement("p");
+    dosageP.innerHTML = "<strong>Dosage:</strong> " + escapeHtml(item.dosage);
+
+    const shelfP = document.createElement("p");
+    shelfP.innerHTML = "<strong>Shelf Life:</strong> " + escapeHtml(item.shelfLife);
+
+    topWrap.append(badges, heading, genericP, brandP, dosageP, shelfP);
+
+    const button = document.createElement("button");
+    button.className = "details-btn";
+    button.textContent = "View Full Monograph →";
+    button.addEventListener("click", () => showDetails(item.name));
+
+    card.append(topWrap, button);
+    results.appendChild(card);
+  });
 }
 
-items.forEach((item) => {
-
-const card = document.createElement("div");
-card.className = "product-card";
-
-const tag = document.createElement("span");
-tag.className = "tag";
-tag.textContent = item.category;
-
-const heading = document.createElement("h3");
-heading.textContent = item.name;
-
-const description = document.createElement("p");
-description.textContent = item.class;
-
-const generic = document.createElement("p");
-generic.textContent = "Generic / ingredient: " + item.generic;
-
-const button = document.createElement("button");
-button.className = "details-btn";
-button.textContent = "View Details";
-
-button.addEventListener("click", () => showDetails(item.name));
-
-card.append(tag, heading, description, generic, button);
-results.appendChild(card);
-
-});
-
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-// SEARCH AND FILTER
+// SEARCH AND CATEGORY FILTER
 function filterDatabase() {
+  const search = document.getElementById("searchInput").value.toLowerCase().trim();
+  const category = document.getElementById("categoryFilter").value;
+  document.getElementById("activeCategoryLabel").textContent =
+    "Category: " + (category === "All" ? "All Medicine Categories" : category);
 
-const search = document
-.getElementById("searchInput")
-.value.toLowerCase();
+  const filtered = database.filter((item) => {
+    const matchesSearch =
+      item.name.toLowerCase().includes(search) ||
+      item.generic.toLowerCase().includes(search) ||
+      item.brandNames.toLowerCase().includes(search) ||
+      item.class.toLowerCase().includes(search) ||
+      item.use.toLowerCase().includes(search) ||
+      item.mechanism.toLowerCase().includes(search);
 
-const category = document
-.getElementById("categoryFilter")
-.value;
+    const matchesCategory = category === "All" || item.category === category;
+    return matchesSearch && matchesCategory;
+  });
 
-const filtered = database.filter(item => {
-
-const matchesSearch =
-item.name.toLowerCase().includes(search) ||
-item.generic.toLowerCase().includes(search) ||
-item.class.toLowerCase().includes(search) ||
-item.use.toLowerCase().includes(search);
-
-const matchesCategory =
-category === "All" || item.category === category;
-
-return matchesSearch && matchesCategory;
-
-});
-
-displayDatabase(filtered);
-
+  displayDatabase(filtered);
 }
 
-// VIEW DETAILS
+// DROPDOWN & QUICK-LINK CATEGORY NAVIGATION
+function jumpToCategory(category) {
+  updateActivePill(category);
+  filterDatabase();
+  const resultsEl = document.getElementById("results");
+  if (resultsEl) {
+    resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function selectCategoryLink(event, category) {
+  event.preventDefault();
+  const select = document.getElementById("categoryFilter");
+  select.value = category;
+  jumpToCategory(category);
+}
+
+function updateActivePill(category) {
+  const pills = document.querySelectorAll(".cat-pill");
+  pills.forEach((pill) => {
+    const isMatch =
+      (category === "All" && pill.textContent.trim() === "All") ||
+      pill.getAttribute("onclick").includes("'" + category + "'");
+    pill.classList.toggle("active", isMatch);
+  });
+}
+
+// VIEW FULL DETAILS MODAL
 function showDetails(name) {
+  const item = database.find((entry) => entry.name === name);
+  if (!item) return;
 
-const item = database.find(
-entry => entry.name === name
-);
+  document.getElementById("modalTitle").textContent = item.name;
+  const details = document.getElementById("modalDetails");
+  details.innerHTML = "";
 
-if(!item) return;
+  const fields = [
+    ["Medicine Category", item.category],
+    ["Generic Name", item.generic],
+    ["Brand Names", item.brandNames],
+    ["Pharmacological Class", item.class],
+    ["Clinical Indications / Uses", item.use],
+    ["Dosage & Administration", item.dosage],
+    ["Mechanism of Action", item.mechanism],
+    ["Shelf Life & Storage", item.shelfLife],
+    ["Contraindications", item.contraindications],
+    ["Adverse Effects", item.effects],
+    ["Precautions", item.precautions]
+  ];
 
-const details = document.getElementById("modalDetails");
+  fields.forEach(([label, value]) => {
+    const row = document.createElement("div");
+    row.className = "modal-detail-row";
 
-details.innerHTML = "";
+    const strong = document.createElement("strong");
+    strong.textContent = label;
 
-const heading = document.createElement("h2");
-heading.textContent = item.name;
+    const span = document.createElement("span");
+    span.textContent = value;
 
-details.appendChild(heading);
+    row.append(strong, span);
+    details.appendChild(row);
+  });
 
-[
-["Category", item.category],
-["Generic name / ingredient", item.generic],
-["Drug class / ingredient class", item.class],
-["Uses", item.use],
-["Possible adverse effects", item.effects],
-["Precautions", item.precautions]
-].forEach(([label, value]) => {
-
-const p = document.createElement("p");
-p.style.marginTop = "12px";
-
-const strong = document.createElement("strong");
-strong.textContent = label + ": ";
-
-p.append(strong, document.createTextNode(value));
-details.appendChild(p);
-
-});
-
-document.getElementById("detailsModal").style.display = "flex";
-
+  document.getElementById("detailsModal").style.display = "flex";
 }
 
 function closeModal() {
-document.getElementById("detailsModal").style.display = "none";
+  document.getElementById("detailsModal").style.display = "none";
 }
 
 function toggleMenu() {
-document.getElementById("navigation").classList.toggle("active");
+  document.getElementById("navigation").classList.toggle("active");
 }
 
-window.onclick = function(event) {
-if(event.target === document.getElementById("detailsModal")) {
-closeModal();
-}
+window.onclick = function (event) {
+  if (event.target === document.getElementById("detailsModal")) {
+    closeModal();
+  }
 };
 
 // INITIAL DISPLAY
 displayDatabase(database);
-
 </script>
 
 </body>
